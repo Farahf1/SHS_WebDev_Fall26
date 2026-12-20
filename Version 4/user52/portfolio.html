@@ -1,165 +1,348 @@
+
 <!DOCTYPE html>
 <html lang="en">
-<!--Version 4.0
-        Name:
-        Date Completed:
-    -->
-
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Explore my web development skills, projects, and experience.">
 
-    <title>My Work as a Web Developer</title>
+    <title>My Work as a Web Developer | Portfolio</title>
 
-    <!-- Meta -->
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <meta name="description" content="SHS WebDev Version 4.0 - Portfolio">
+    <!-- Bootstrap 5.3.2 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css">
 
-    <!-- CSS -->
-    <!-- Bootstrap -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.css">
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <!-- Animate -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
-    <!-- Custom -->
-    <link rel="stylesheet" href="CSS/style.css">
-    <link rel="stylesheet" href="CSS/gallery.css">
 
-    <!-- JavaScript -->
-    <!-- These are needed to get the responsive menu to work -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/2.11.8/umd/popper.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
-
-
-
-    <!-- Custom styles for this template -->
-    <style type="text/css">
-        footer {
-            font-size: 12px;
-            text-align: center;
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
         }
-        
-        #rainbow {
+
+        body {
+            background-color: #f4f6f9;
+            color: #333;
+            margin: 0;
+        }
+
+        .navbar {
+            padding: 12px 20px;
+        }
+
+        .navbar-brand {
+            font-weight: bold;
+            font-size: 1.4rem;
+        }
+
+        .navbar .nav-link:hover,
+        .navbar .nav-link:focus {
+            color: #ffc107;
+        }
+
+        .dropdown-menu {
+            background-color: #222b45;
+        }
+
+        .dropdown-menu .dropdown-item {
+            color: white;
+        }
+
+        .dropdown-menu .dropdown-item:hover,
+        .dropdown-menu .dropdown-item:focus {
+            background-color: #495057;
+            color: #ffc107;
+        }
+
+        main {
+            padding-bottom: 30px;
+        }
+
+        .portfolio-header {
+            background-color: #222b45;
+            color: white;
+            text-align: center;
+            padding: 45px 20px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+        }
+
+        .portfolio-header h1 {
+            color: white;
+            font-weight: bold;
+        }
+
+        .skill-section {
+            background-color: white;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        .skill-section h2 {
+            color: #277da1;
+            border-bottom: 2px solid #ddd;
+            padding-bottom: 10px;
+        }
+
+        .skill-card {
+            background-color: #e6f0ff;
+            padding: 20px;
+            border-left: 5px solid #277da1;
+            border-radius: 8px;
+            height: 100%;
+        }
+
+        .skill-card h3 {
+            color: #222b45;
+        }
+
+        .skill-card li {
+            margin-bottom: 8px;
+        }
+
+        .rainbow {
             width: 100%;
+            height: 35px;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        .rainbow td {
+            height: 35px;
+        }
+
+        .background-red { background-color: red; }
+        .background-orange { background-color: orange; }
+        .background-yellow { background-color: yellow; }
+        .background-green { background-color: green; }
+        .background-blue { background-color: blue; }
+        .background-indigo { background-color: indigo; }
+        .background-violet { background-color: violet; }
+
+        .portfolio-button {
+            background-color: #277da1;
+            color: white;
+            padding: 12px 22px;
+            border-radius: 6px;
+            text-decoration: none;
+            display: inline-block;
+            transition: 0.3s;
+        }
+
+        .portfolio-button:hover {
+            background-color: #183b56;
+            color: white;
+            transform: scale(1.05);
+        }
+
+        footer {
+            background-color: #222b45;
+            color: white;
+            text-align: center;
+            padding: 25px;
+            margin-top: 30px;
+        }
+
+        footer a {
+            color: white;
+            margin: 0 12px;
+            font-size: 24px;
+        }
+
+        footer a:hover {
+            color: #ffc107;
+        }
+
+        a:focus-visible,
+        button:focus-visible {
+            outline: 3px solid #ffc107;
+            outline-offset: 3px;
         }
     </style>
 </head>
 
 <body>
-    <!---------------------------------- Begin the nav-bar ------------->
-    <nav class="navbar navbar-expand-md navbar-dark bg-dark">
+
+    <!-- NAVIGATION BAR -->
+    <nav class="navbar navbar-expand-md navbar-dark bg-dark" aria-label="Main navigation">
         <div class="container-fluid">
-            <a href="http://shakonet.isd720.com" class="navbar-brand">WebDev</a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#collapsibleNavbar">
+
+            <a href="index.html" class="navbar-brand">WebDev</a>
+
+            <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#collapsibleNavbar"
+                aria-controls="collapsibleNavbar"
+                aria-expanded="false"
+                aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
             </button>
 
             <div class="collapse navbar-collapse" id="collapsibleNavbar">
+
                 <ul class="navbar-nav me-auto">
-                    <!--↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓ Edit These Items in your NavBar ↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓-->
+
                     <li class="nav-item">
-                        <a href="index.html" class="nav-link ">Home</a>
+                        <a href="index.html" class="nav-link">Home</a>
                     </li>
+
                     <li class="nav-item">
                         <a href="display.html" class="nav-link">Display</a>
                     </li>
+
                     <li class="nav-item">
-                        <a href="#" class="nav-link active">Portfolio</a>
+                        <a href="portfolio.html" class="nav-link active" aria-current="page">Portfolio</a>
                     </li>
+
                     <li class="nav-item">
                         <a href="gallery.html" class="nav-link">Gallery</a>
                     </li>
-                    <li class="nav-item">
-                        <a href="mailto:sample@gmail.com?Subject=Hello" class="nav-link disabled" tabindex="-1">Contact</a>
+
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#"
+                            role="button" data-bs-toggle="dropdown"
+                            aria-expanded="false">
+                            More
+                        </a>
+
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="display.html">Meet Our People</a></li>
+                            <li><a class="dropdown-item" href="gallery.html">My Gallery</a></li>
+                        </ul>
                     </li>
-                    <!--↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑ Edit These Items in your NavBar ↑↑↑↑↑↑↑↑↑↑↑↑↑↑-->
+
+                    <li class="nav-item">
+                        <a href="mailto:sample@gmail.com" class="nav-link">Contact</a>
+                    </li>
+
                 </ul>
-                <form class="d-flex">
-                    <button class="btn btn-primary" type="button">Login</button>
-                </form>
+
+                <a href="mailto:sample@gmail.com" class="btn btn-primary">Hire Me</a>
+
             </div>
         </div>
     </nav>
-    <!---------------------------------- End the nav-bar ------------------------------------->
 
-    <main class="container-fluid mt-3">
+    <!-- MAIN CONTENT -->
+    <main class="container mt-4">
 
-        <h1 class="text-left my-3 title" tabindex="0">Check out my work!</h1>
-        <!-- Edit this line for the title of your page -->
+        <header class="portfolio-header">
+            <h1>Check Out My Work!</h1>
+            <p class="lead mb-0">I'm a Web Developer</p>
+        </header>
 
-        <!--↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓ Put your content below this line ↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓-->
-        <h3 id="topHeading">I'm a Web Developer</h3>
-        <div id="knowledge">
-            <li>CSS
-                <ul>
-                    <li>Classes</li>
-                    <li>Selectors</li>
-                    <li>ID's</li>
-                </ul>
-            </li>
-            <li>HTML
-                <ul>
-                    <li>Tables</li>
-                    <li>DIV's</li>
-                    <li>Nav Bar</li>
-                </ul>
-            </li>
-        </div>
-        <p>
-            These are the things I know in the <strong>WEB DEVELOPMENT</strong> <u>world</u>.
-        </p>
-        <p>
-            I will use my knowledge to create an amazing website for you and your needs.
-        </p>
-        <div>
-            <table id="rainbow">
-                <tr>
-                    <td class="background-red">
-                    </td>
-                    <td class="background-orange">
-                    </td>
-                    <td class="background-yellow">
-                    </td>
-                    <td class="background-green">
-                    </td>
-                    <td class="background-blue">
-                    </td>
-                    <td class="background-indigo">
-                    </td>
-                    <td class="background-violet">
-                    </td>
-                </tr>
+        <section class="skill-section" aria-labelledby="skillsHeading">
+
+            <h2 id="skillsHeading">My Web Development Skills</h2>
+
+            <p>
+                These are the things I know in the
+                <strong>WEB DEVELOPMENT</strong> world.
+            </p>
+
+            <div class="row g-4 mt-2">
+
+                <div class="col-md-6">
+                    <div class="skill-card">
+                        <h3><i class="fa-brands fa-css3-alt"></i> CSS</h3>
+
+                        <ul>
+                            <li>Classes</li>
+                            <li>Selectors</li>
+                            <li>IDs</li>
+                            <li>Hover effects</li>
+                            <li>Styling and colors</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="skill-card">
+                        <h3><i class="fa-brands fa-html5"></i> HTML</h3>
+
+                        <ul>
+                            <li>Tables</li>
+                            <li>Divs</li>
+                            <li>Navigation bars</li>
+                            <li>Links</li>
+                            <li>Images and accessibility</li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="skill-section">
+            <h2>My Goals</h2>
+
+            <p>
+                I will use my knowledge to create an amazing website
+                for you and your needs.
+            </p>
+
+            <p>
+                My goal is to continue learning HTML, CSS, Bootstrap,
+                and other web development technologies.
+            </p>
+
+            <a href="mailto:sample@gmail.com" class="portfolio-button">
+                Work With Me
+            </a>
+        </section>
+
+        <section class="skill-section">
+            <h2>The Colors of Web Design</h2>
+
+            <p>
+                Color is an important part of creating an attractive website.
+            </p>
+
+            <table class="rainbow" aria-label="Rainbow color demonstration">
+                <tbody>
+                    <tr>
+                        <td class="background-red"></td>
+                        <td class="background-orange"></td>
+                        <td class="background-yellow"></td>
+                        <td class="background-green"></td>
+                        <td class="background-blue"></td>
+                        <td class="background-indigo"></td>
+                        <td class="background-violet"></td>
+                    </tr>
+                </tbody>
             </table>
-        </div>
-        <!--↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑ Make sure all your content is above this line ↑↑↑↑↑↑↑↑↑-->
+        </section>
+
     </main>
 
-    <!---------------------------------- Begin the footer ------------->
+    <!-- FOOTER -->
     <footer>
-        <span class="title d-block">Example of a Footer Title</span>
-        <div class="container py-1" id="footerTable">
-            <ul class="list-unstyled d-flex justify-content-center">
-                <li class="mx-3">
-                    <i class="fa-brands fa-facebook fa-3x" aria-hidden="true"></i>
-                </li>
-                <li class="mx-3">
-                    <i class="fa-brands fa-x-twitter fa-3x" aria-hidden="true"></i>
-                </li>
-                <li class="mx-3">
-                    <i class="fa-brands fa-instagram fa-3x" aria-hidden="true"></i>
-                </li>
-                <li class="mx-3">
-                    <i class="fa-brands fa-github fa-3x" aria-hidden="true"></i>
-                </li>
-                <li class="mx-3">
-                    <i class="fa-brands fa-tiktok fa-3x" aria-hidden="true"></i>
-                </li>
-            </ul>
-        </div>
-    </footer>
-    <!---------------------------------- End the footer ------------->
-</body>
+        <h2 class="text-white">Connect With Me</h2>
 
+        <div class="mt-3">
+            <a href="https://facebook.com" aria-label="Facebook">
+                <i class="fa-brands fa-facebook"></i>
+            </a>
+
+            <a href="https://x.com" aria-label="X">
+                <i class="fa-brands fa-x-twitter"></i>
+            </a>
+
+            <a href="https://instagram.com" aria-label="Instagram">
+                <i class="fa-brands fa-instagram"></i>
+            </a>
+
+            <a href="https://github.com" aria-label="GitHub">
+                <i class="fa-brands fa-github"></i>
+            </a>
+        </div>
+
+        <p class="mt-3 mb-0">&copy; 2026 WebDev Portfolio</p>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+
+</body>
 </html>

@@ -1,170 +1,434 @@
+
 <!DOCTYPE html>
 <html lang="en">
-<!--Version 4.0
-        Name:
-        Date Completed:
-    -->
-
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Explore my computer parts gallery featuring motherboards, RAM, processors, and graphics cards.">
 
-    <title>Gallery</title>
+    <title>Computer Parts Gallery | WebDev</title>
 
-    <!-- Meta -->
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <meta name="description" content="SHS WebDev Version 4.0 - Gallery">
+    <!-- Bootstrap 5.3.2 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css">
 
-    <!-- CSS -->
-    <!-- Bootstrap -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.css">
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <!-- Animate -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
-    <!-- Custom -->
-    <link rel="stylesheet" href="CSS/style.css">
-    <link rel="stylesheet" href="CSS/gallery.css">
 
-    <!-- JavaScript -->
-    <!-- These are needed to get the responsive menu to work -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/2.11.8/umd/popper.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600&display=swap" rel="stylesheet">
 
-
-    <!-- Custom styles for this template -->
-    <style type="text/css">
-        footer {
-            font-size: 12px;
-            text-align: center;
+    <style>
+        * {
+            box-sizing: border-box;
         }
-        
-        #rainbow {
+
+        body {
+            background-color: #f4f6f9;
+            color: #333;
+            margin: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        .navbar {
+            padding: 12px 20px;
+        }
+
+        .navbar-brand {
+            font-weight: bold;
+            font-size: 1.4rem;
+        }
+
+        .navbar .nav-link:hover,
+        .navbar .nav-link:focus {
+            color: #ffc107;
+        }
+
+        .dropdown-menu {
+            background-color: #222b45;
+        }
+
+        .dropdown-menu .dropdown-item {
+            color: white;
+        }
+
+        .dropdown-menu .dropdown-item:hover,
+        .dropdown-menu .dropdown-item:focus {
+            background-color: #495057;
+            color: #ffc107;
+        }
+
+        .gallery-header {
+            background-color: #222b45;
+            color: white;
+            padding: 35px 20px;
+            border-radius: 12px;
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .gallery-header h1 {
+            color: white;
+            font-weight: bold;
+        }
+
+        #gallery {
+            text-align: center;
+            padding: 20px 0 40px;
+        }
+
+        .gallery-card {
+            display: inline-block;
+            width: 250px;
+            height: 320px;
+            margin: 15px;
+            perspective: 1000px;
+            vertical-align: top;
+        }
+
+        .flipper {
+            position: relative;
             width: 100%;
+            height: 100%;
+            transition: transform 0.8s;
+            transform-style: preserve-3d;
+        }
+
+        .gallery-card:hover .flipper,
+        .gallery-card:focus-within .flipper {
+            transform: rotateY(180deg);
+        }
+
+        .front,
+        .back {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border-radius: 12px;
+            overflow: hidden;
+            backface-visibility: hidden;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2),
+                        0 6px 20px rgba(0,0,0,0.19);
+        }
+
+        .front {
+            z-index: 2;
+            background-color: #eeeeee;
+        }
+
+        .front img {
+            width: 100%;
+            height: 260px;
+            object-fit: cover;
+        }
+
+        .caption {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.5rem;
+            font-weight: bold;
+            padding: 10px;
+            margin: 0;
+            color: #222b45;
+        }
+
+        .back {
+            transform: rotateY(180deg);
+            background-color: #dce8f2;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .back h2 {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.8rem;
+            color: #183b56;
+            margin-bottom: 15px;
+        }
+
+        .back a {
+            text-decoration: none;
+        }
+
+        .back a:hover h2 {
+            color: #e76f51;
+        }
+
+        .description {
+            font-size: 0.9rem;
+            line-height: 1.5;
+            text-align: left;
+        }
+
+        .gallery-note {
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        footer {
+            background-color: #222b45;
+            color: white;
+            text-align: center;
+            padding: 25px;
+            margin-top: 30px;
+        }
+
+        footer a {
+            color: white;
+            margin: 0 12px;
+            font-size: 24px;
+        }
+
+        footer a:hover {
+            color: #ffc107;
+        }
+
+        a:focus-visible,
+        button:focus-visible {
+            outline: 3px solid #ffc107;
+            outline-offset: 3px;
+        }
+
+        @media (max-width: 576px) {
+            .gallery-card {
+                width: min(250px, 90%);
+                margin: 12px auto;
+                display: block;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .flipper {
+                transition: none;
+            }
         }
     </style>
 </head>
 
 <body>
-    <!---------------------------------- Begin the nav-bar ------------->
-    <nav class="navbar navbar-expand-md navbar-dark bg-dark">
+
+    <!-- NAVIGATION BAR -->
+    <nav class="navbar navbar-expand-md navbar-dark bg-dark" aria-label="Main navigation">
         <div class="container-fluid">
-            <a href="http://shakonet.isd720.com" class="navbar-brand">WebDev</a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#collapsibleNavbar">
+
+            <a href="index.html" class="navbar-brand">WebDev</a>
+
+            <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#collapsibleNavbar"
+                aria-controls="collapsibleNavbar"
+                aria-expanded="false"
+                aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
             </button>
 
             <div class="collapse navbar-collapse" id="collapsibleNavbar">
+
                 <ul class="navbar-nav me-auto">
-                    <!--↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓ Edit These Items in your NavBar ↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓-->
+
                     <li class="nav-item">
-                        <a href="#" class="nav-link">Home</a>
+                        <a href="index.html" class="nav-link">Home</a>
                     </li>
+
                     <li class="nav-item">
                         <a href="display.html" class="nav-link">Display</a>
                     </li>
+
                     <li class="nav-item">
                         <a href="portfolio.html" class="nav-link">Portfolio</a>
                     </li>
+
                     <li class="nav-item">
-                        <a href="gallery.html" class="nav-link active">Gallery</a>
+                        <a href="gallery.html" class="nav-link active" aria-current="page">Gallery</a>
                     </li>
+
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#"
+                            role="button" data-bs-toggle="dropdown"
+                            aria-expanded="false">
+                            More
+                        </a>
+
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="display.html">Meet Our People</a></li>
+                            <li><a class="dropdown-item" href="portfolio.html">My Skills</a></li>
+                        </ul>
+                    </li>
+
                     <li class="nav-item">
-                        <a href="mailto:sample@gmail.com?Subject=Hello" class="nav-link disabled" tabindex="-1">Contact</a>
+                        <a href="mailto:sample@gmail.com" class="nav-link">Contact</a>
                     </li>
-                    <!--↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑ Edit These Items in your NavBar ↑↑↑↑↑↑↑↑↑↑↑↑↑↑-->
+
                 </ul>
-                <form class="d-flex">
-                    <button class="btn btn-primary" type="button">Login</button>
-                </form>
+
+                <a href="mailto:sample@gmail.com" class="btn btn-primary">Contact Me</a>
+
             </div>
         </div>
     </nav>
-    <!---------------------------------- End the nav-bar ------------------------------------->
 
-    <main class="container-fluid mt-3">
+    <!-- MAIN CONTENT -->
+    <main class="container mt-4">
 
-        <h1 class="text-left my-3 title" tabindex="0">Check out my favorite images</h1>
-        <!-- Edit this line for the title of your page -->
+        <header class="gallery-header">
+            <h1>My Computer Parts Gallery</h1>
+            <p class="lead mb-0">Explore some important parts of a computer!</p>
+        </header>
 
-        <!--↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓ Put your content below this line ↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓-->
+        <section class="gallery-note">
+            <h2>Welcome to My Gallery</h2>
+            <p class="mb-0">
+                Hover over or focus on the images to flip the cards
+                and learn more about each computer component.
+            </p>
+        </section>
 
-        <div id="gallery">
-            <p>Hover over the images to get the answer</p>
-            <div class="container">
+        <section id="gallery" aria-label="Computer parts gallery">
+
+            <!-- MOTHERBOARD -->
+            <article class="gallery-card">
                 <div class="flipper">
+
                     <div class="front">
-                        <img src="https://www.axiomtek.com/Download/Ptype3/en-US/ATX_Motherboard.jpg" alt="ATX_Motherboard">
-                        <p class="caption">Computer Part</p>
+                        <img
+                            src="https://upload.wikimedia.org/wikipedia/commons/9/95/Motherboard.JPG"
+                            alt="Computer motherboard">
+
+                        <p class="caption">Motherboard</p>
                     </div>
+
                     <div class="back">
-                        <a href="https://en.wikipedia.org/wiki/Motherboard" target="_blank">
-                            <h2 class="mh-100">Motherboard</h2>
+                        <a href="https://en.wikipedia.org/wiki/Motherboard"
+                            target="_blank" rel="noopener noreferrer">
+                            <h2>Motherboard</h2>
                         </a>
-                        <p class="description">A motherboard (also called mainboard, main circuit board, or mobo) is the main printed circuit board (PCB) in general-purpose computers and other expandable systems.</p>
-                    </div>
-                </div>
-            </div>
 
-            <div class="container">
-                <div class="flipper">
-                    <div class="front">
-                        <img src="https://sc04.alicdn.com/kf/H2d9c1b6b8d5748efb5cc2fca2c0ae8e2U.jpg" alt="RAM Stick">
-                        <p class="caption">Computer Part</p>
+                        <p class="description">
+                            The motherboard connects all the major parts
+                            of a computer and allows them to communicate.
+                        </p>
                     </div>
+
+                </div>
+            </article>
+
+            <!-- PROCESSOR -->
+            <article class="gallery-card">
+                <div class="flipper">
+
+                    <div class="front">
+                        <img
+                            src="https://upload.wikimedia.org/wikipedia/commons/6/67/Intel_Core_i7_3770K_CPU.jpg"
+                            alt="Intel computer processor">
+
+                        <p class="caption">Processor</p>
+                    </div>
+
                     <div class="back">
-                        <a href="https://en.wikipedia.org/wiki/Random-access_memory" target="_blank">
+                        <a href="https://en.wikipedia.org/wiki/Central_processing_unit"
+                            target="_blank" rel="noopener noreferrer">
+                            <h2>Processor</h2>
+                        </a>
+
+                        <p class="description">
+                            The CPU is the brain of a computer.
+                            It processes instructions and performs calculations.
+                        </p>
+                    </div>
+
+                </div>
+            </article>
+
+            <!-- RAM -->
+            <article class="gallery-card">
+                <div class="flipper">
+
+                    <div class="front">
+                        <img
+                            src="https://upload.wikimedia.org/wikipedia/commons/1/1b/DDR2_RAM.jpg"
+                            alt="Computer RAM memory">
+
+                        <p class="caption">RAM</p>
+                    </div>
+
+                    <div class="back">
+                        <a href="https://en.wikipedia.org/wiki/Random-access_memory"
+                            target="_blank" rel="noopener noreferrer">
                             <h2>RAM</h2>
                         </a>
-                        <p class="description">Random-access memory is a form of computer memory that can be read and changed in any order, typically used to store working data and machine code</p>
-                    </div>
-                </div>
-            </div>
 
-            <div class="container">
+                        <p class="description">
+                            RAM temporarily stores information that a
+                            computer needs to access quickly while
+                            running programs.
+                        </p>
+                    </div>
+
+                </div>
+            </article>
+
+            <!-- GRAPHICS CARD -->
+            <article class="gallery-card">
                 <div class="flipper">
-                    <div class="front">
-                        <img src="https://www.notebookcheck.net/fileadmin/Notebooks/NVIDIA/Turing/nvidia_TU117_chip.jpg" alt="NVIDIA GPU">
-                        <p class="caption">Computer Part</p>
-                    </div>
-                    <div class="back">
-                        <a href="https://en.wikipedia.org/wiki/Graphics_processing_unit" target="_blank">
-                            <h2 class="">GPU</h2>
-                        </a>
-                        <p class="description">A graphics processing unit (GPU) is a specialized electronic circuit designed to rapidly manipulate and alter memory to accelerate the creation of images in a frame buffer intended for output to a display device.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
 
-        <!--↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑ Make sure all your content is above this line ↑↑↑↑↑↑↑↑↑-->
+                    <div class="front">
+                        <img
+                            src="https://upload.wikimedia.org/wikipedia/commons/4/4e/Nvidia_GeForce_GTX_1080.jpg"
+                            alt="NVIDIA graphics card">
+
+                        <p class="caption">Graphics Card</p>
+                    </div>
+
+                    <div class="back">
+                        <a href="https://en.wikipedia.org/wiki/Graphics_processing_unit"
+                            target="_blank" rel="noopener noreferrer">
+                            <h2>Graphics Card</h2>
+                        </a>
+
+                        <p class="description">
+                            A graphics card processes images, videos,
+                            and animations so they can be displayed
+                            on a monitor.
+                        </p>
+                    </div>
+
+                </div>
+            </article>
+
+        </section>
+
     </main>
 
-    <!---------------------------------- Begin the footer ------------->
+    <!-- FOOTER -->
     <footer>
-        <span class="title d-block">Example of a Footer Title</span>
-        <div class="container py-1" id="footerTable">
-            <ul class="list-unstyled d-flex justify-content-center">
-                <li class="mx-3">
-                    <i class="fa-brands fa-facebook fa-3x" aria-hidden="true"></i>
-                </li>
-                <li class="mx-3">
-                    <i class="fa-brands fa-x-twitter fa-3x" aria-hidden="true"></i>
-                </li>
-                <li class="mx-3">
-                    <i class="fa-brands fa-instagram fa-3x" aria-hidden="true"></i>
-                </li>
-                <li class="mx-3">
-                    <i class="fa-brands fa-github fa-3x" aria-hidden="true"></i>
-                </li>
-                <li class="mx-3">
-                    <i class="fa-brands fa-tiktok fa-3x" aria-hidden="true"></i>
-                </li>
-            </ul>
-        </div>
-    </footer>
-    <!---------------------------------- End the footer ------------->
-</body>
+        <h2 class="text-white">Connect With Me</h2>
 
+        <div class="mt-3">
+            <a href="https://facebook.com" aria-label="Facebook">
+                <i class="fa-brands fa-facebook"></i>
+            </a>
+
+            <a href="https://x.com" aria-label="X">
+                <i class="fa-brands fa-x-twitter"></i>
+            </a>
+
+            <a href="https://instagram.com" aria-label="Instagram">
+                <i class="fa-brands fa-instagram"></i>
+            </a>
+
+            <a href="https://github.com" aria-label="GitHub">
+                <i class="fa-brands fa-github"></i>
+            </a>
+        </div>
+
+        <p class="mt-3 mb-0">&copy; 2026 WebDev Portfolio</p>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+
+</body>
 </html>

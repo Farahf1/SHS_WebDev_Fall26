@@ -1,76 +1,132 @@
-@import url(https://fonts.googleapis.com/css2?family=Orbitron:wght@500&display=swap);
+
+/* GOOGLE FONT */
+@import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600&display=swap');
+
+
+/* UNIVERSAL SELECTOR */
 * {
-  box-sizing: border-box;
+    box-sizing: border-box;
 }
 
+
+/* GALLERY */
 #gallery {
-  font-family: "Orbitron", sans-serif;
-  line-height: 1.5em;
-  text-align: center;
+    font-family: "Rajdhani", sans-serif;
+    line-height: 1.5em;
+    text-align: center;
+    padding: 20px;
 }
 
+
+/* CARD CONTAINER */
 .container {
-  display: inline-block;
-  margin: 3%;
-  perspective: 1000px;
+    display: inline-block;
+    margin: 3%;
+    perspective: 1000px;
+    width: 250px;
+    height: 320px;
 }
 
+
+/* FLIP ANIMATION */
 .flipper {
-  position: relative;
-  transition: 0.6s;
-  transform-style: preserve-3d;
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: 0.8s;
+    transform-style: preserve-3d;
 }
 
-.front, .back {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 250px;
-  height: 320px;
-  box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
-  backface-visibility: hidden;
-}
 
-.front {
-  z-index: 2;
-}
-
+/* FRONT AND BACK */
+.front,
 .back {
-  transform: rotateY(180deg);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 250px;
+    height: 320px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2),
+                0 6px 20px rgba(0,0,0,0.19);
+    backface-visibility: hidden;
+    border-radius: 12px;
+    overflow: hidden;
 }
 
-img {
-  width: 100%;
+
+/* FRONT */
+.front {
+    z-index: 2;
+    background: #eeeeee;
 }
 
-.container, .front, .back {
-  width: 250px;
-  height: 320px;
+
+/* BACK */
+.back {
+    transform: rotateY(180deg);
+    background: #dce8f2;
 }
 
-.container:hover .flipper {
-  transform: rotateY(180deg);
+
+/* IMAGES */
+#gallery img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
 }
 
-a {
-  color: black;
+
+/* HOVER EFFECT */
+.container:hover .flipper,
+.container:focus-within .flipper {
+    transform: rotateY(180deg);
 }
 
-.caption, .back h1 {
-  font-family: "Orbitron", sans-serif;
-  font-size: 1.7em;
-  padding: 10px 10px 0 10px;
-  margin: 0;
-  text-align: center;
+
+/* LINKS */
+#gallery a {
+    color: #183b56;
+    text-decoration: none;
 }
 
+#gallery a:hover {
+    color: #e76f51;
+}
+
+
+/* TITLES */
+.caption,
+.back h1,
+.back h2 {
+    font-family: "Rajdhani", sans-serif;
+    font-size: 1.7em;
+    padding: 10px 10px 0;
+    margin: 0;
+    text-align: center;
+}
+
+
+/* CAPTIONS */
 p.caption {
-  position: absolute;
-  bottom: 1vh;
+    position: absolute;
+    bottom: 1vh;
+    width: 100%;
 }
 
+
+/* DESCRIPTIONS */
 .description {
-  font-size: 0.9em;
-  padding: 0 20px 20px 20px;
-  text-align: left;
+    font-size: 0.9em;
+    padding: 0 20px 20px;
+    text-align: left;
+}
+
+
+/* MOBILE RESPONSIVENESS */
+@media (max-width: 576px) {
+
+    .container {
+        margin: 20px 5px;
+    }
+
 }

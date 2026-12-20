@@ -1,0 +1,211 @@
+<!--Janessa's Version 6-->
+<!DOCTYPE html> 
+<html lang="en">
+
+<head>
+
+    <title>Janessa's Version 6 </title>
+    <link rel="icon" type="image/x-icon" href="snicky.ico">
+
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="SHS WebDev Version 6.0">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.7.2/animate.min.css">
+    <link rel="stylesheet" href="CSS/style.css">
+
+    <!-- These are needed to get the responsive menu to work -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/2.11.8/umd/popper.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+
+    <!-- STYLE -->
+    <style type="text/css">
+        footer {
+            font-size: 12px;
+            text-align: center;
+        }
+        body {
+            background-image: url("images/indexbackground.jpeg");
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+        }
+        td img {
+            width: 100px;
+            height: 100px;
+            object-fit: cover;
+        }
+        td {
+            color: white; background-color:rgb(57, 47, 147);
+        }
+        .button {
+            background-color:indigo;
+            color:cornflowerblue;
+            border: 3px solid rgb(100, 58, 152);
+            padding: 20px;
+            font-size: 16px;
+            width: 100%;
+        }
+        .button span {
+            cursor: pointer;
+            display: inline-block;
+            position: relative;
+            transition: 0.7s;
+        }
+        .button span:after {
+            content: '\00bb';
+            position: absolute;
+            opacity: 0;
+            top: 0;
+            right: -20px;
+            transition: 0.7s;
+        }
+        .button:hover span {
+            padding-right: 25px;
+        }
+        .button:hover span:after {
+            opacity: 1;
+            right: 0;
+        }
+        main {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px 30px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+    </style>
+</head>
+
+<body>
+    <!---------------------------------- Begin the nav-bar ------------->
+    <nav class="navbar navbar-expand-md navbar-dark bg-dark">
+        <div class="container-fluid">
+            <a href="http://shakonet.isd720.com" class="navbar-brand">WebDev</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#collapsibleNavbar">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="collapsibleNavbar">
+                <ul class="navbar-nav me-auto">
+                    <!--↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓ Edit These Items in your NavBar ↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓-->
+                    <li class="nav-item">
+                        <a href="index.html" class="nav-link active">Top 5</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="recommendation.html" class="nav-link">Recommendation</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="upcoming.html" class="nav-link">Upcoming</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="Directors.html" class="nav-link">Directors</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="profit.html" class="nav-link">Profit</a>
+                    </li>
+                    <!--↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑ Edit These Items in your NavBar ↑↑↑↑↑↑↑↑↑↑↑↑↑↑-->
+                </ul>
+                <form class="d-flex">
+                    <button class="btn btn-primary" type="button">Login</button>
+                </form>
+            </div>
+        </div>
+    </nav>
+    <!---------------------------------- End the nav-bar ------------------------------------->
+    <div>
+        <h1>Click to see upcoming movies!</h1>
+        <p> Explore the different generes, and see what is going to be available in theaters.</p>
+    </div>
+    <main>
+        <button class="button" onclick="window.open('https://www.youtube.com/watch?v=Wb8Tq_HD4E8', '_blank')">
+            <span>Most anticipated!</span>
+        </button>
+         <button class="button" onclick="window.open('https://www.youtube.com/watch?v=nIw1O3zvOfE', '_blank')">
+            <span>Upcoming Action!</span>
+        </button>
+         <button class="button" onclick="window.open('https://www.youtube.com/watch?v=mhqmZsCiAEA', '_blank')">
+            <span>Upcoming Superhero!</span>
+        </button>
+        <button class="button" onclick="window.open('https://www.youtube.com/watch?v=rUDxKRL2MPU', '_blank')">
+            <span>Upcoming Fantasy!</span>
+        </button>
+        <button class="button" onclick="window.open('https://www.youtube.com/watch?v=Ynm43W4IwvY', '_blank')">
+            <span>Upcoming Family!</span>
+        </button>
+        <button class="button" onclick="window.open('https://www.youtube.com/watch?v=3_9vCamtuPY', '_blank')">
+            <span>Upcoming Sci-Fi!</span>
+        </button>
+        <button class="button" onclick="window.open('https://www.youtube.com/watch?v=CL1EFACsWag', '_blank')">
+            <span>Upcoming Horror!</span>
+        </button>
+         <button class="button" onclick="window.open('https://www.youtube.com/watch?v=XP4GCk7IcuY', '_blank')">
+            <span>Upcoming Romance!</span>
+        </button>
+        <button class="button" onclick="window.open('https://www.youtube.com/watch?v=Q59KhQqKRqU', '_blank')">
+            <span>Upcoming Mystery/Thriller!</span>
+        </button>
+        <button class="button" onclick="window.open('https://www.youtube.com/watch?v=nzNYomSd5Ls', '_blank')">
+            <span>Upcoming Western!</span>
+        </button>
+        
+
+    </main>
+  
+
+
+    <!---------------------------------- Begin the footer ------------->
+     <footer style="background-color: darkblue;">
+            <div class="container-fluid p-0" id="footerTable">
+                <div class="row align-items-center">
+                    <div class="col-md-6 text-start">
+                    </div>
+                    <div class="col-md-6 text-center">
+                        <!--Having one h1 shows the search engine the topic of the page-->
+                        <span class="title d-block mb-3" ><h1>Janessa's Footer</h1></span>
+                        <div class="row">
+                        <!--Grid column-->
+                        <div class="col-md-6 text-start">
+                            <h5 class="text-uppercase">Quote</h5>
+
+                            <p style="color:aliceblue;">
+                                "This year's movies gave us many fantastic 
+                                journeys and glorious escapes." — USA Today 
+                                film critic Brian Truitt, summing up the standout 
+                                lineup of 2026.
+                            </p>
+                        </div>
+                        <ul class="list-unstyled d-flex justify-content-center">
+                            <li class="mx-3">
+                                <i class="fa-brands fa-facebook fa-3x" aria-hidden="true"></i>
+                            </li>
+                            <li class="mx-3">
+                                <i class="fa-brands fa-x-twitter fa-3x" aria-hidden="true"></i>
+                            </li>
+                            <li class="mx-3">
+                                <i class="fa-brands fa-instagram fa-3x" aria-hidden="true"></i>
+                            </li>
+                            <li class="mx-3">
+                                <i class="fa-brands fa-github fa-3x" aria-hidden="true"></i>
+                            </li>
+                            <li class="mx-3">
+                                <i class="fa-brands fa-tiktok fa-3x" aria-hidden="true"></i>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center p-3" style="background-color: cornflowerblue;">
+                @ 2026 Copyright:
+                <a class="text-body" href="https://www.copyright.gov/">Copyright.gov</a>
+            </div>
+        </footer>
+        <!---------------------------------- End the footer --------------------------------------->
+    </body>
+
+
+</html>

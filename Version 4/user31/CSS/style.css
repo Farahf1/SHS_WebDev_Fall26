@@ -1,3 +1,4 @@
+@import url(rainbow.css);
 .button {
 	background-color: #4CAF50;
 	border: none;
@@ -35,3 +36,98 @@ table{
 h1, h2, h3, h4, h5, h6{
 	text-align:center;
 }
+.button-pink {
+    background-color: pink;
+    border-radius: 20px;
+    color: white;
+    padding: 12px 24px;
+}
+
+.button-blue {
+    background-color: blue;
+    border-radius: 5px;
+    color: white;
+    padding: 15px 30px;
+}
+
+.button-purple {
+    background-color: purple;
+    border: 3px solid black;
+    color: white;
+    padding: 10px 25px;
+}
+.title {
+    color: red;
+    font-family: 'Trebuchet MS', sans-serif;
+}
+
+.title-large {
+    font-size: 2rem;
+}
+
+.title-small {
+    font-size: .5rem;
+}
+.button-largeRadius {
+    border-radius: 30px;
+}
+
+.button-smallRadius {
+    border-radius: 3px;
+}
+#morecontent {
+    background-color: yellow;
+}
+#hireButtons {
+    background-color: lightpink;
+    border: 2px solid black;
+    padding: 10px;
+}
+
+#footerTable {
+    background-color: lightgray;
+    border: 1px solid gray;
+    padding: 15px;
+}
+* {
+    font-family: Arial, sans-serif;
+    box-sizing: border-box;
+}
+#knowledge > * {
+    border: 3px red solid;
+}
+p + * {
+    background-color: #FFFF00;
+}
+div li::marker {
+	#knowledge li::marker {
+    content: "😜 ";
+}
+    color: red;
+}
+#rainbow td:hover {
+    background-color: black;
+}
+a:hover {
+    color: red;
+}
+
+input:focus {
+    background-color: yellow;
+}
+
+li:first-child {
+    color: blue;
+}
+a:hover {
+    color: red;
+}
+
+a:visited {
+    color: purple;
+}
+
+input:focus {
+    background-color: lightyellow;
+}
+

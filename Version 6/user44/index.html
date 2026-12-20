@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Home</title>
+    </head>
+    <style>
+        .flipper {
+        position: relative;
+        transition: 0.6s;
+        transform-style: preserve-3d;
+        }
+        .front, .back {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 250px;
+        height: 250px;
+        box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
+        backface-visibility: hidden;
+        }
+        .front {
+        z-index: 2;
+        }
+        .back {
+        transform: rotateY(180deg);
+        }
+        .container:active .flipper {
+        transform: rotateY(180deg);
+        }
+    </style>
+    <nav>
+            <div class="container-fluid">
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#collapsibleNavbar">
+                            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                <span class="navbar-toggler-icon">Levels: </span>
+                            </a>
+                    <li class="nav-item dropdown"></li>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="http://127.0.0.1:5500/Version%206/user44/level1.html">Level 1</a></li>
+                        <li><a class="dropdown-item" href="http://127.0.0.1:5500/Version%206/user44/level2.html">Level 2</a></li>
+                        <li><a class="dropdown-item" href="http://127.0.0.1:5500/Version%206/user44/level3.html">Level 3</a></li>
+                        <li><a class="dropdown-item" href="http://127.0.0.1:5500/Version%206/user44/level4.html">Level 4</a></li>                      
+                    </ul>
+                    </li> 
+                </button>
+            </div>
+    </nav>
+    <head>
+        <h1> Hello Fellows!</h1>
+    </head>
+    <body>         
+        <div id="gallery"></div>
+            <div class="container">
+                <div class="flipper">
+                    <div class="front"> 
+                    <img src="images/FellaHappy.png" style="width:250px;height:250px;">
+                    </div>
+                    <div class="back">
+                        <a>
+                            <img src="images/FellaSad.jpeg" style="width:250px;height:250px;">
+                        </a>
+                    </div>
+                </div> 
+            </div>
+        </div>
+    </body>
+</html>

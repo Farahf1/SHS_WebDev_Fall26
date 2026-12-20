@@ -47,7 +47,104 @@
         .demo-content.bg-alt {
             background: #abb1b8;
         }
+
+        .hidden {
+            display: none;
+        }
+
+        a.skip-main {
+            left: -999px;
+            position: absolute;
+            top: auto;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+            z-index: -999;
+        }
+
+        a.skip-main:focus,a.skip-main:active {
+            color: #fff;
+            background-color: #000;
+            left: auto;
+            top: auto;
+            width: 30%;
+            height: auto;
+            overflow: auto;
+            margin: 10px 35%;
+            padding: 5px;
+            border-radius: 15px;
+            border: 4px solid red;
+            text-align: center;
+            font-size: 1.2em;
+            z-index: 999;
+        }
+
+        .table-striped > tbody > tr:nth-of-type(odd) > * {
+            --bs-table-color-type: var(--bs-table-striped-color);
+            --bs-table-bg-type: rgba(0, 100, 255, 0.2);
+        }
+    
+
     </style>
+</head>
+
+<body>
+    <a class="skip-main" tabindex="0" href="#main">Skip to main content</a>
+
+    <!---------------------------------- Begin the nav-bar ----------------------------------->
+    <nav class="navbar navbar-expand-md navbar-dark bg-dark" aria-label="Main navigation">
+    <div class="container-fluid">
+        <a href="index.html" class="navbar-brand">WebDev</a>
+
+        <button class="navbar-toggler" type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#collapsibleNavbar"
+            aria-controls="collapsibleNavbar"
+            aria-expanded="false"
+            aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="collapsibleNavbar">
+            <ul class="navbar-nav me-auto">
+                <li class="nav-item">
+                    <a href="index.html" class="nav-link active" aria-current="page">Home</a>
+                </li>
+
+                <li class="nav-item dropdown">
+                    <button class="nav-link dropdown-toggle"
+                        data-bs-toggle="dropdown"
+                        aria-expanded="false">
+                        Explore
+                    </button>
+
+                    <ul class="dropdown-menu dropdown-menu-dark shadow">
+                        <li><a class="dropdown-item" href="#main">Bootstrap Examples</a></li>
+                        <li><a class="dropdown-item" href="#footerTable">Social Media</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item" href="aboutMe.html">About Me</a></li>
+                    </ul>
+                </li>
+
+                <li class="nav-item">
+                    <a href="mailto:sample@gmail.com" class="nav-link">Contact</a>
+                </li>
+            </ul>
+
+            <button class="btn btn-primary" type="button">Login</button>
+        </div>
+    </div>
+</nav>
+    <!---------------------------------- End the nav-bar ------------------------------------->
+
+    <!---------Jumbotron---------------------------------------------->
+    <header class="p-5 bg-primary-subtle text-black" name="Jumbotron">
+        <h1>Bootstrap Examples</h1>
+        <p class="lead"> Let's look at the man different examples of how we can use bootstrap and what bootstrap can do!
+        </p>
+    </header>
+
+   <main id="main" tabindex="-1">
 
     <body>
         <!---------------------------------- Begin the nav-bar ----------------------------------->
@@ -151,43 +248,103 @@
                 </div>
             </div>
 
-            <!---------Table-Striped------------------------------------------->
-            <div class="container mt-3" name="table-striped">
-            </div>
+        
+<!-- Table-Striped -->
+<div class="container mt-3" name="table-striped">
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Row</th>
+                <th>First Name</th>
+                <th>Last Name</th>
+                <th>Email</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>1</td>
+                <td>Clark</td>
+                <td>Kent</td>
+                <td>clarkkent@mail.com</td>
+            </tr>
+            <tr>
+                <td>2</td>
+                <td>John</td>
+                <td>Carter</td>
+                <td>johncarter@mail.com</td>
+            </tr>
+            <tr>
+                <td>3</td>
+                <td>Peter</td>
+                <td>Parker</td>
+                <td>peterparker@mail.com</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
 
-            <!---------List-Group---------------------------------------------->
-            <div class="container mt-3" name="list-group">
-            </div>
+<!-- List-Group -->
+<div class="container mt-3" name="list-group">
+    <div class="list-group">
+        <a href="index.html" class="list-group-item list-group-item-action active">
+            <i class="fa fa-home"></i> Home
+        </a>
+        <a href="https://www.google.com/imghp" class="list-group-item list-group-item-action">
+            <i class="fa fa-camera"></i> Pictures
+            <span class="badge bg-secondary">145</span>
+        </a>
+        <a href="https://www.spotify.com/" class="list-group-item list-group-item-action">
+            <i class="fa fa-music"></i> Music
+            <span class="badge bg-secondary">50</span>
+        </a>
+        <a href="https://www.youtube.com/" class="list-group-item list-group-item-action">
+            <i class="fa fa-film"></i> Videos
+            <span class="badge bg-secondary">8</span>
+        </a>
+    </div>
 
-            <!---------Form Button--------------------------------------------->
-            <div class="container mt-3 vstack" name="form-button">
-            </div>
-        </main>
+    <div class="list-group mt-3">
+        <a href="https://www.espn.com/" class="list-group-item list-group-item-action">
+            <i class="fa fa-basketball"></i> Sports
+        </a>
+    </div>
+</div>
 
-        <!---------------------------------- Begin the footer ------------------------------------->
-        <footer>
-            <span class="title">Example of a Footer Title</span>
-            <div class="container py-4" id="footerTable">
-                <ul class="list-unstyled d-flex justify-content-center">
-                    <li class="mx-3">
-                        <i class="fa-brands fa-facebook fa-3x" aria-hidden="true"></i>
-                    </li>
-                    <li class="mx-3">
-                        <i class="fa-brands fa-x-twitter fa-3x" aria-hidden="true"></i>
-                    </li>
-                    <li class="mx-3">
-                        <i class="fa-brands fa-instagram fa-3x" aria-hidden="true"></i>
-                    </li>
-                    <li class="mx-3">
-                        <i class="fa-brands fa-github fa-3x" aria-hidden="true"></i>
-                    </li>
-                    <li class="mx-3">
-                        <i class="fa-brands fa-tiktok fa-3x" aria-hidden="true"></i>
-                    </li>
-                </ul>
-            </div>
-        </footer>
-        <!---------------------------------- End the footer --------------------------------------->
-    </body>
+<!-- Form Button -->
+<div class="container mt-3 vstack" name="form-button">
+    <a href="form.html" class="btn btn-success btn-lg" role="button">
+        Form Page
+    </a>
+</div>
+
+    </main>
+
+    <!---------------------------------- Begin the footer ------------------------------------->
+    
+<footer class="bg-dark text-light text-center p-4 mt-4">
+    <div class="container" id="footerTable">
+        <h5>Zuhaib's Web Development Website</h5>
+        <p>Learning HTML, CSS, and Bootstrap</p>
+
+        <div class="mb-3">
+            <a href="index.html" class="text-light mx-2">Home</a>
+            <a href="form.html" class="text-light mx-2">Form Page</a>
+        </div>
+
+        <div class="mb-3">
+            <i class="fa-brands fa-facebook fa-3x mx-2" aria-hidden="true"></i>
+            <i class="fa-brands fa-x-twitter fa-3x mx-2" aria-hidden="true"></i>
+            <i class="fa-brands fa-instagram fa-3x mx-2" aria-hidden="true"></i>
+            <i class="fa-brands fa-github fa-3x mx-2" aria-hidden="true"></i>
+            <i class="fa-brands fa-tiktok fa-3x mx-2" aria-hidden="true"></i>
+        </div>
+
+        <hr>
+        <p class="mb-0">&copy; 2026 Zuhaib Abdi</p>
+    </div>
+</footer>
+
+    <!---------------------------------- End the footer --------------------------------------->
+</body>
 
 </html>

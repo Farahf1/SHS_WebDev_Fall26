@@ -1,0 +1,107 @@
+a {
+
+    color: #fff;  
+    text-decoration: underline;
+}
+body {
+    background-image: url("../images/background.png");
+    background-size: cover;
+    background-attachment: fixed;
+}
+nav {
+    background-color: #292929;
+    padding: 15px;
+    text-align: center;
+}
+
+nav a {
+    margin: 15px;
+    font-size: 16px;
+    text-decoration: none;
+}
+nav a:hover {
+    color: #ff0000;
+}
+body {
+    color: #ffffff;
+    font-family: Arial, sans-serif;
+}
+
+h1 {
+    text-align: center;
+    color: #4da6ff;
+}
+
+h2 {
+    color: #4da6ff;
+}
+.hero {
+    text-align: center;
+    padding: 80px 20px;
+    background-color: rgba(20, 20, 20, 0.9);
+    margin: 30px auto;
+    max-width: 1100px;
+    border-radius: 12px;
+}
+
+.hero h1 {
+    font-size: 40px;
+}
+
+.hero p {
+    font-size: 18px;
+    margin-bottom: 30px;
+}
+
+.explore {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    width: calc(100% - 60px);
+    max-width: 1100px;
+    margin: 30px auto;
+}
+
+.explore div {
+    flex: 1;
+    min-width: 200px;
+    background-color: #292929;
+    padding: 20px;
+    border-radius: 8px;
+}
+.explore div a {
+    display: inline-block;
+    background-color: #4da6ff;
+    color: #ffffff;
+    padding: 10px 16px;
+    border-radius: 5px;
+    text-decoration: none;
+    margin-top: 10px;
+}
+
+.explore div a:hover {
+    background-color: #267acb;
+}
+.explore img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    display: block;
+    border-radius: 6px;
+    margin-top: 10px;
+}
+.explore h2 {
+    grid-column: 1 / -1;
+    text-align: center;
+    margin-bottom: 10px;
+}
+footer {
+    background-color: transparent;
+    color: #292929;
+    text-align: center;
+    padding: 15px;
+    margin-top: 30px;
+}
+.about-content {
+    color: #292929;
+}

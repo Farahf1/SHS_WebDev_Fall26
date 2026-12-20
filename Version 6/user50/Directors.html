@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <title>Janessa's Version 6</title>
+
+    <!-- Meta -->
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="SHS WebDev Version 4.0 - Gallery">
+
+    <!-- CSS -->
+    <!-- Bootstrap -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.css">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Animate -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <!-- Custom -->
+    <link rel="stylesheet" href="CSS/style.css">
+
+    <!-- JavaScript -->
+    <!-- These are needed to get the responsive menu to work -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/2.11.8/umd/popper.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Custom styles for this template(And the card img is what I added for img selector to our internal style sheet) -->
+    <style type="text/css">
+        footer {
+            font-size: 12px;
+            text-align: center;
+        }
+        
+        .card {
+            box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2);
+            transition: 0.3s;
+            width: 32%;
+            margin-bottom: .6em;
+            display: inline-block; 
+        }
+        .card img {
+            width: 100%;
+            aspect-ratio: 4/ 3;
+            object-fit: cover;
+            object-position: top;
+        }
+        
+        .card:hover {
+            box-shadow: 0 8px 16px 0 rgba(0, 0, 0, 0.2);
+        }
+        
+        .nameplate {
+            padding: 2px 16px;
+            font-size: 2vw;
+        }
+        .nameplate h4, .nameplate p {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        
+        .paragraph {
+            font-family: Arial, Helvetica, sans-serif;
+            display: inline; 
+        }
+        
+           footer {
+            font-size: 12px;
+            text-align: center;
+        }
+        
+        #rainbow {
+            width: 100%;
+        }
+         body {
+            background-image: url("images/indexbackground.jpeg");
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+        }
+        .container {
+            background-color: aliceblue;
+        }
+        .caption {
+            color:black;
+        }
+    </style>
+</head>
+<body>
+    <!---------------------------------- Begin the nav-bar ------------->
+    <nav class="navbar navbar-expand-md navbar-dark bg-dark">
+        <div class="container-fluid">
+            <a href="http://shakonet.isd720.com" class="navbar-brand">WebDev</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#collapsibleNavbar">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="collapsibleNavbar">
+                <ul class="navbar-nav me-auto">
+                    <!--↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓ Edit These Items in your NavBar ↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓-->
+                    <li class="nav-item">
+                        <a href="index.html" class="nav-link active">Top 5</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="recommendation.html" class="nav-link">Recommendation</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="upcoming.html" class="nav-link">Upcoming</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="Directors.html" class="nav-link">Directors</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="profit.html" class="nav-link">Profit</a>
+                    </li>
+                    <!--↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑ Edit These Items in your NavBar ↑↑↑↑↑↑↑↑↑↑↑↑↑↑-->
+                </ul>
+                <form class="d-flex">
+                    <button class="btn btn-primary" type="button">Login</button>
+                </form>
+            </div>
+        </div>
+    </nav>
+    <!---------------------------------- End the nav-bar ------------------------------------->
+
+    <main class="container-fluid mt-3">
+        <h1 class="text-left my-3 title" tabindex="0">Directors</h1>
+        <!-- Edit this line for the title of your page -->
+
+        <!--↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓ Put your content below this line ↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓-->
+        <div class="paragraph">
+            <p>Here are some of the best directors of America</p>
+        </div>
+
+
+        <div class="card">
+            <img src="https://encrypted-tbn0.gstatic.com/licensed-image?q=tbn:ANd9GcRTRjeKtJLAoVIJibDkh2pJfOclcCybITHnD4dZaGYsHaz4xh5THNwNPrxKpxz7n2USb65Qnpcm09irBJNOx2aQAyUVQZMJn-az9KCqNGBASJDsMVT8Tn8xn8Nq5Gv562YuJh2y1vwc07M&s=19" alt="Steven Spielberg">
+            <div class="nameplate">
+                <h4><b>Steven Spielberg</b></h4>
+                <p style="color:black"> American film director</p>
+            </div>
+        </div>
+        <div class="card">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ4upapDEL34szXKUB8XXwYP5DQk0O_jH6Qzrbkz5byhftg2sv8dmjXh2r9&s=10" alt="Ryan Coogler">
+            <div class="nameplate">
+                <h4><b>Ryan Coogler</b></h4>
+                <p style="color:black"> American film director</p>
+            </div>
+        </div>
+        <div class="card">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQbagB-xWn4QJrUhDDQCiuz08JJitHt5ihS5Nvt07RsSDIg3IIAd7YwbTLA&s=10" alt="Christopher Nolan">
+            <div class="nameplate">
+                <h4><b>Christopher Nolan</b></h4>
+                <p style="color:black"> British-American film director</p>
+            </div>
+        </div>
+         <div class="card">
+            <img src="https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcSK3zWLLZYRN9XcraqbynYstKV0BiJyVG2UKFqzEKBwSCK5DfnI" alt="Greta Gerwing">
+            <div class="nameplate">
+                <h4><b>Greta Gerwing</b></h4>
+                <p style="color:black"> American flim directors.</p>
+            </div>
+        </div>
+        <!--↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑ Make sure all your content is above this line ↑↑↑↑↑↑↑↑↑-->
+    </main>
+
+    <!---------------------------------- Begin the footer ------------->
+ <footer style="background-color: darkblue;">
+            <div class="container-fluid p-0" id="footerTable">
+                <div class="row align-items-center">
+                    <div class="col-md-6 text-start">
+                    </div>
+                    <div class="col-md-6 text-center">
+                        <!--Having one h1 shows the search engine the topic of the page-->
+                        <span class="title d-block mb-3" ><h1>Janessa's Footer</h1></span>
+                        <div class="row">
+                        <!--Grid column-->
+                        <div class="col-md-6 text-start">
+                            <h5 class="text-uppercase">Quote</h5>
+
+                            <p style="color:aliceblue;">
+                                "The fact is, you don't know what
+                                 directing is until the sun is setting 
+                                 and you've got to get five shots and you're
+                                  only going to get two."
+                                  — David Fincher
+
+                            </p>
+                        </div>
+                        <ul class="list-unstyled d-flex justify-content-center">
+                            <li class="mx-3">
+                                <i class="fa-brands fa-facebook fa-3x" aria-hidden="true"></i>
+                            </li>
+                            <li class="mx-3">
+                                <i class="fa-brands fa-x-twitter fa-3x" aria-hidden="true"></i>
+                            </li>
+                            <li class="mx-3">
+                                <i class="fa-brands fa-instagram fa-3x" aria-hidden="true"></i>
+                            </li>
+                            <li class="mx-3">
+                                <i class="fa-brands fa-github fa-3x" aria-hidden="true"></i>
+                            </li>
+                            <li class="mx-3">
+                                <i class="fa-brands fa-tiktok fa-3x" aria-hidden="true"></i>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center p-3" style="background-color: cornflowerblue;">
+                @ 2026 Copyright:
+                <a class="text-body" href="https://www.copyright.gov/">Copyright.gov</a>
+            </div>
+    </footer>
+    <!---------------------------------- End the footer ------------->
+</body>
+
+</html>
+

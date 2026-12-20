@@ -1,4 +1,5 @@
-.button {
+@import url(rainbow.css);
+.button { 
 	background-color: #4CAF50;
 	border: none;
 	color: white;
@@ -34,4 +35,70 @@ table{
 
 h1, h2, h3, h4, h5, h6{
 	text-align:center;
+}
+/* Three new button styles */
+.button-outline {
+    background-color: white;
+    color: #007bff;
+    border: 2px solid #007bff;
+}
+
+.button-rounded {
+    border-radius: 30px;
+    background-color: purple;
+    color: white;
+    padding: 12px 25px;
+}
+
+.button-shadow {
+    background-color: #198754;
+    color: white;
+    box-shadow: 4px 4px 8px gray;
+    padding: 12px 25px;
+}
+
+/* Title classes and subclasses */
+.title {
+    color: red;
+    font-family: 'Trebuchet MS', sans-serif;
+}
+
+.title-large {
+    font-size: 2rem;
+}
+
+.title-small {
+    font-size: 1rem;
+}
+
+/* ID selectors */
+#morecontent {
+    background-color: #fff3cd;
+    padding: 15px;
+}
+
+#hireButtons {
+    margin: 20px auto;
+}
+
+#footerTable {
+    background-color: #f0f0f0;
+    padding: 15px;
+}
+
+/* Universal selector */
+* {
+    box-sizing: border-box;
+} #knowledge > * {
+    border: 3px red solid;
+}
+p + * {
+    background-color: #FFFF00;
+}
+#knowledge > li::marker {
+    color: red;
+    content: "😜 ";
+}
+td:hover li:hover {
+  background-color: black;
 }

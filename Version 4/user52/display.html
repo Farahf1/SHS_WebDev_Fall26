@@ -1,166 +1,658 @@
+
 <!DOCTYPE html>
 <html lang="en">
-<!--Version 4.0
-        Name:
-        Date Completed:
-    -->
+
+<!-- Version 4.0
+     Name: Cam
+     Date Completed:
+-->
 
 <head>
+      <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Meet the web development candidates and explore their skills.">
 
-    <title>Web Development Candidates</title>
+    <title>Web Development Candidates | HireMe</title>
 
-    <!-- Meta -->
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <meta name="description" content="SHS WebDev Version 4.0 - Gallery">
+    <!-- Bootstrap 5.3.2 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css">
 
-    <!-- CSS -->
-    <!-- Bootstrap -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.css">
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <!-- Animate -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
-    <!-- Custom -->
-    <link rel="stylesheet" href="CSS/style.css">
 
-    <!-- JavaScript -->
-    <!-- These are needed to get the responsive menu to work -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/2.11.8/umd/popper.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
-
-    <!-- Custom styles for this template -->
-    <style type="text/css">
-        footer {
-            font-size: 12px;
-            text-align: center;
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
         }
-        
-        .card {
-            box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2);
+
+        body {
+            background-color: #f4f6f9;
+            color: #333;
+            margin: 0;
+        }
+
+        .navbar {
+            padding: 12px 20px;
+        }
+
+        .navbar-brand {
+            font-weight: bold;
+            font-size: 1.4rem;
+        }
+
+        .navbar .nav-link {
             transition: 0.3s;
-            width: 32%;
-            margin-bottom: .6em;
         }
-        
-        .card:hover {
-            box-shadow: 0 8px 16px 0 rgba(0, 0, 0, 0.2);
+
+        .navbar .nav-link:hover,
+        .navbar .nav-link:focus {
+            color: #ffc107;
         }
-        
-        .nameplate {
-            padding: 2px 16px;
+
+        .dropdown-menu {
+            background-color: #222b45;
         }
-        
-        .paragraph {
-            font-family: Arial, Helvetica, sans-serif;
+
+        .dropdown-menu .dropdown-item {
+            color: white;
         }
-        
+
+        .dropdown-menu .dropdown-item:hover,
+        .dropdown-menu .dropdown-item:focus {
+            background-color: #495057;
+            color: #ffc107;
+        }
+
+        main {
+            padding-bottom: 30px;
+        }
+
+        h1, h2 {
+            color: #222b45;
+        }
+
+        .intro {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            line-height: 1.7;
+        }
+
         .orange {
-            color: orange;
+            color: #e67e22;
+            font-weight: bold;
+        }
+
+        .candidate-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+            transition: 0.3s;
+            height: 100%;
+        }
+
+        .candidate-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 18px rgba(0,0,0,0.2);
+        }
+
+        .candidate-card img {
+            width: 100%;
+            height: 260px;
+            object-fit: cover;
+        }
+
+        .nameplate {
+            padding: 20px;
+        }
+
+        .nameplate h3 {
+            color: #277da1;
+        }
+
+        .candidate-button {
+            background-color: #277da1;
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 6px;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .candidate-button:hover {
+            background-color: #183b56;
+            color: white;
+        }
+
+        footer {
+            background-color: #222b45;
+            color: white;
+            text-align: center;
+            padding: 25px;
+            margin-top: 30px;
+        }
+
+        footer a {
+            color: white;
+            margin: 0 12px;
+            font-size: 24px;
+        }
+
+        footer a:hover {
+            color: #ffc107;
+        }
+
+        a:focus-visible, button:focus-visible {
+            outline: 3px solid #ffc107;
+            outline-offset: 3px;
         }
     </style>
 </head>
 
 <body>
-    <!---------------------------------- Begin the nav-bar ------------->
-    <nav class="navbar navbar-expand-md navbar-dark bg-dark">
+
+    <!-- NAVIGATION BAR -->
+    <nav class="navbar navbar-expand-md navbar-dark bg-dark" aria-label="Main navigation">
         <div class="container-fluid">
-            <a href="http://shakonet.isd720.com" class="navbar-brand">WebDev</a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#collapsibleNavbar">
+
+            <a href="index.html" class="navbar-brand">WebDev</a>
+
+            <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#collapsibleNavbar"
+                aria-controls="collapsibleNavbar"
+                aria-expanded="false"
+                aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
             </button>
 
             <div class="collapse navbar-collapse" id="collapsibleNavbar">
+
                 <ul class="navbar-nav me-auto">
-                    <!--↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓ Edit These Items in your NavBar ↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓-->
                     <li class="nav-item">
                         <a href="index.html" class="nav-link">Home</a>
                     </li>
+
                     <li class="nav-item">
-                        <a href="#" class="nav-link active">Display</a>
+                        <a href="display.html" class="nav-link active" aria-current="page">Display</a>
                     </li>
+
                     <li class="nav-item">
                         <a href="portfolio.html" class="nav-link">Portfolio</a>
                     </li>
+
                     <li class="nav-item">
                         <a href="gallery.html" class="nav-link">Gallery</a>
                     </li>
-                    <li class="nav-item">
-                        <a href="mailto:sample@gmail.com?Subject=Hello" class="nav-link disabled" tabindex="-1">Contact</a>
+
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#"
+                            role="button" data-bs-toggle="dropdown"
+                            aria-expanded="false">
+                            More
+                        </a>
+
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="portfolio.html">My Skills</a></li>
+                            <li><a class="dropdown-item" href="gallery.html">My Gallery</a></li>
+                        </ul>
                     </li>
-                    <!--↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑ Edit These Items in your NavBar ↑↑↑↑↑↑↑↑↑↑↑↑↑↑-->
+
+                    <li class="nav-item">
+                        <a href="mailto:sample@gmail.com" class="nav-link">Contact</a>
+                    </li>
                 </ul>
-                <form class="d-flex">
-                    <button class="btn btn-primary" type="button">Login</button>
-                </form>
+
+                <a href="mailto:sample@gmail.com" class="btn btn-primary">Contact Me</a>
+
             </div>
         </div>
     </nav>
-    <!---------------------------------- End the nav-bar ------------------------------------->
+
+    <!-- MAIN CONTENT -->
+    <main class="container mt-4">
+
+        <header class="text-center mb-4">
+            <h1 class="display-5 fw-bold">Hiring Page</h1>
+            <p class="lead">Meet the people behind the skills!</p>
+        </header>
+
+        <section class="intro" aria-label="Introduction">
+            <p>
+                We at HireMe.com have one true belief. We believe in people.
+                Since 1964, we have connected the best people, their talents,
+                skills, career goals, and aspirations with the best companies.
+                We are <span class="orange">"Career Gurus."</span>
+                We are <span class="orange">"People-People."</span>
+                Let us introduce you!
+            </p>
+        </section>
+
+        <section aria-labelledby="peopleHeading">
+            <h2 id="peopleHeading" class="mb-4">Meet Our People</h2>
+
+            <div class="row">
+
+                <div class="col-md-6 col-lg-4">
+                    <article class="candidate-card">
+                        <img
+                            src="https://github.com/rmainhar/SHS_WebDevelopment/blob/master/Version4.0/user00/images/img_avatar.png?raw=true"
+                            alt="Profile picture of John Doe">
+
+                        <div class="nameplate">
+                            <h3>John Doe</h3>
+                            <p>Architect &amp; Engineer</p>
+                            <a href="mailto:sample@gmail.com" class="candidate-button">
+                                Contact
+                            </a>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <article class="candidate-card">
+                        <img
+                            src="https://github.com/rmainhar/SHS_WebDevelopment/blob/master/Version4.0/user00/images/img_avatar2.png?raw=true"
+                            alt="Profile picture of Jane Doe">
+
+                        <div class="nameplate">
+                            <h3>Jane Doe</h3>
+                            <p>Computer Scientist</p>
+                            <a href="mailto:sample@gmail.com" class="candidate-button">
+                                Contact
+                            </a>
+                        </div>
+                    </article>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <h2 class="text-white">Connect With Us</h2>
+
+        <div class="mt-3">
+            <a href="https://facebook.com" aria-label="Facebook">
+                <i class="fa-brands fa-facebook"></i>
+            </a>
+
+            <a href="https://x.com" aria-label="X">
+                <i class="fa-brands fa-x-twitter"></i>
+            </a>
+
+            <a href="https://instagram.com" aria-label="Instagram">
+                <i class="fa-brands fa-instagram"></i>
+            </a>
+
+            <a href="https://github.com" aria-label="GitHub">
+                <i class="fa-brands fa-github"></i>
+            </a>
+        </div>
+
+        <p class="mt-3 mb-0">&copy; 2026 WebDev Portfolio</p>
+
+
+    <!-- CUSTOM WEBSITE STYLING -->
+<link rel="stylesheet" href="CSS/style.css">
+    <!-- BOOTSTRAP CSS -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.css">
+
+<!-- FONT AWESOME -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<!-- ANIMATE CSS -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+
+<!-- YOUR WEBSITE CSS -->
+<link rel="stylesheet" href="CSS/style.css">
+
+<!-- GALLERY CSS -->
+<link rel="stylesheet" href="CSS/gallery.css">
+
+    <title>Web Development Candidates</title>
+
+    <!-- Meta -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Meet talented web development candidates, explore their skills, careers, and professional experience.">
+    <meta name="author" content="Cam">
+
+    <!-- Bootstrap 5.3.2 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.css">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Animate -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="CSS/style.css">
+
+    <!-- Custom styles -->
+    <style>
+
+        footer {
+            font-size: 12px;
+            text-align: center;
+        }
+
+        .card {
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            transition: 0.3s;
+            width: 100%;
+            margin-bottom: 1em;
+        }
+
+        .card:hover {
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+        }
+
+        .card img {
+            width: 100%;
+            height: auto;
+        }
+
+        .nameplate {
+            padding: 16px;
+        }
+
+        .paragraph {
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        .orange {
+            color: orange;
+        }
+
+        /* Navbar dropdown styling */
+        .navbar .dropdown-menu {
+            background-color: #343a40;
+            border: 1px solid #555;
+        }
+
+        .navbar .dropdown-item {
+            color: white;
+            padding: 10px 15px;
+        }
+
+        .navbar .dropdown-item:hover,
+        .navbar .dropdown-item:focus {
+            background-color: #0d6efd;
+            color: white;
+        }
+
+        .navbar .nav-link:hover,
+        .navbar .nav-link:focus {
+            background-color: #495057;
+            border-radius: 5px;
+            color: white;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- BEGIN NAVIGATION BAR -->
+
+    <nav class="navbar navbar-expand-md navbar-dark bg-dark"
+        aria-label="Main navigation">
+
+        <div class="container-fluid">
+
+            <a href="http://shakonet.isd720.com" class="navbar-brand">
+                WebDev
+            </a>
+
+            <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#collapsibleNavbar"
+                aria-controls="collapsibleNavbar"
+                aria-expanded="false"
+                aria-label="Toggle navigation">
+
+                <span class="navbar-toggler-icon"></span>
+
+            </button>
+
+            <div class="collapse navbar-collapse" id="collapsibleNavbar">
+
+                <ul class="navbar-nav me-auto mb-2 mb-md-0">
+
+                    <li class="nav-item">
+                        <a href="index.html" class="nav-link">Home</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a href="display.html" class="nav-link active"
+                            aria-current="page">Display</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a href="portfolio.html" class="nav-link">Portfolio</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a href="gallery.html" class="nav-link">Gallery</a>
+                    </li>
+
+                    <!-- DROPDOWN MENU -->
+
+                    <li class="nav-item dropdown">
+
+                        <a href="#" class="nav-link dropdown-toggle"
+                            id="resourcesDropdown"
+                            role="button"
+                            data-bs-toggle="dropdown"
+                            aria-expanded="false">
+
+                            Resources
+
+                        </a>
+
+                        <ul class="dropdown-menu"
+                            aria-labelledby="resourcesDropdown">
+
+                            <li>
+                                <a href="portfolio.html" class="dropdown-item">
+                                    Portfolio
+                                </a>
+                            </li>
+
+                            <li>
+                                <a href="gallery.html" class="dropdown-item">
+                                    Gallery
+                                </a>
+                            </li>
+
+                            <li>
+                                <hr class="dropdown-divider">
+                            </li>
+
+                            <li>
+                                <a href="mailto:sample@gmail.com"
+                                    class="dropdown-item">
+                                    Contact
+                                </a>
+                            </li>
+
+                        </ul>
+
+                    </li>
+
+                    <li class="nav-item">
+                        <a href="mailto:sample@gmail.com"
+                            class="nav-link">
+                            Contact
+                        </a>
+                    </li>
+
+                </ul>
+
+                <div class="navbar-nav ms-auto">
+                    <a href="#" class="nav-link">Login</a>
+                </div>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+    <!-- END NAVIGATION BAR -->
+
+
+    <!-- MAIN CONTENT -->
 
     <main class="container-fluid mt-3">
-        <h1 class="text-left my-3 title" tabindex="0">Hiring Page</h1>
-        <!-- Edit this line for the title of your page -->
 
-        <!--↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓ Put your content below this line ↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓-->
+        <h1 class="text-start my-3 title">
+            Hiring Page
+        </h1>
+
+        <!-- INTRODUCTION -->
+
         <div class="paragraph">
-            <p>We at HireMe.com have one true belief. We believe in people. Since 1964, we have connected the best people, their talents, skills, career goals, and aspirations with the best companies. We are
-                <p class="orange">"Career Gurus."</p> We are <span class="orange">"People-People."</span> Let us introduce you!
+
+            <p>
+                We at HireMe.com have one true belief. We believe in people.
+                Since 1964, we have connected the best people, their talents,
+                skills, career goals, and aspirations with the best companies.
+                We are <span class="orange">"Career Gurus."</span>
+                We are <span class="orange">"People-People."</span>
+                Let us introduce you!
             </p>
+
         </div>
 
         <h2>People</h2>
 
-        <div class="card">
-            <img src="https://github.com/rmainhar/SHS_WebDevelopment/blob/master/Version4.0/user00/images/img_avatar.png?raw=true" alt="Avatar John" style="width:100%;">
-            <div class="nameplate">
-                <h4><b>John Doe</b></h4>
-                <p>Architect & Engineer</p>
+        <!-- PEOPLE CARDS -->
+
+        <div class="row">
+
+            <div class="col-md-4 col-sm-6">
+
+                <div class="card">
+
+                    <img
+                        src="https://github.com/rmainhar/SHS_WebDevelopment/blob/master/Version4.0/user00/images/img_avatar.png?raw=true"
+                        alt="Profile picture of John Doe">
+
+                    <div class="nameplate">
+
+                        <h3>John Doe</h3>
+
+                        <p>Architect & Engineer</p>
+
+                    </div>
+
+                </div>
+
             </div>
-        </div>
-        <div class="card">
-            <img src="https://github.com/rmainhar/SHS_WebDevelopment/blob/master/Version4.0/user00/images/img_avatar2.png?raw=true" alt="Avatar Jane">
-            <div class="nameplate">
-                <h4><b>Jane Doe</b></h4>
-                <p>Computer Scientist</p>
+
+
+            <div class="col-md-4 col-sm-6">
+
+                <div class="card">
+
+                    <img
+                        src="https://github.com/rmainhar/SHS_WebDevelopment/blob/master/Version4.0/user00/images/img_avatar2.png?raw=true"
+                        alt="Profile picture of Jane Doe">
+
+                    <div class="nameplate">
+
+                        <h3>Jane Doe</h3>
+
+                        <p>Computer Scientist</p>
+
+                    </div>
+
+                </div>
+
             </div>
-        </div>
-        <div class="card" style="display: none;">
-            <img src="https://github.com/rmainhar/SHS_WebDevelopment/blob/master/Version4.0/user00/images/img_avatar3.png?raw=true" alt="Avatar Linux" style="width:100%;">
-            <div class="nameplate">
-                <h4><b>Sir Linux Penguin</b></h4>
-                <p>Senior Computer Network Architect</p>
+
+
+            <div class="col-md-4 col-sm-6">
+
+                <div class="card">
+
+                    <img
+                        src="https://github.com/rmainhar/SHS_WebDevelopment/blob/master/Version4.0/user00/images/img_avatar3.png?raw=true"
+                        alt="Profile picture of Sir Linux Penguin">
+
+                    <div class="nameplate">
+
+                        <h3>Sir Linux Penguin</h3>
+
+                        <p>Senior Computer Network Architect</p>
+
+                    </div>
+
+                </div>
+
             </div>
+
         </div>
-        <!--↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑ Make sure all your content is above this line ↑↑↑↑↑↑↑↑↑-->
+
     </main>
 
-    <!---------------------------------- Begin the footer ------------->
+
+    <!-- FOOTER -->
+
     <footer>
+
         <span class="title">Example of a Footer Title</span>
+
         <div class="container py-4" id="footerTable">
+
             <ul class="list-unstyled d-flex justify-content-center">
+
                 <li class="mx-3">
-                    <i class="fa-brands fa-facebook fa-3x" aria-hidden="true"></i>
+                    <i class="fa-brands fa-facebook fa-3x"
+                        aria-hidden="true"></i>
                 </li>
+
                 <li class="mx-3">
-                    <i class="fa-brands fa-x-twitter fa-3x" aria-hidden="true"></i>
+                    <i class="fa-brands fa-x-twitter fa-3x"
+                        aria-hidden="true"></i>
                 </li>
+
                 <li class="mx-3">
-                    <i class="fa-brands fa-instagram fa-3x" aria-hidden="true"></i>
+                    <i class="fa-brands fa-instagram fa-3x"
+                        aria-hidden="true"></i>
                 </li>
+
                 <li class="mx-3">
-                    <i class="fa-brands fa-github fa-3x" aria-hidden="true"></i>
+                    <i class="fa-brands fa-github fa-3x"
+                        aria-hidden="true"></i>
                 </li>
+
                 <li class="mx-3">
-                    <i class="fa-brands fa-tiktok fa-3x" aria-hidden="true"></i>
+                    <i class="fa-brands fa-tiktok fa-3x"
+                        aria-hidden="true"></i>
                 </li>
+
             </ul>
+
         </div>
+
     </footer>
-    <!---------------------------------- End the footer ------------->
+
+
+    <!-- BOOTSTRAP JAVASCRIPT -->
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
 </body>
 
 </html>

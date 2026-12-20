@@ -1,22 +1,22 @@
 .button {
 	background-color: #4CAF50;
 	border: none;
-	color: white;
+	color: rgb(115, 35, 35);
 	padding: 20px;
 	text-align: center;
 	text-decoration: none;
 	display: inline-block;
-	font-size: 16px;
+	font-size: 24px;
 	margin: 4px 2px;
 	cursor: pointer;
 }
 
 .button1 {
-	border-radius: 8px;
+	border-radius: 20px;
 }
 
 .button2 {
-	border-radius: 30%;
+	border-radius: 50%;
 }
 
 .red {
@@ -33,5 +33,32 @@ table{
 }
 
 h1, h2, h3, h4, h5, h6{
-	text-align:center;
+	text-align:left;
+}
+.title{
+  color: rgb(48, 15, 211);
+  font-family: 'Trebuchet MS', sans-serif; 
+}
+
+.title-large {
+  font-size: 2rem;
+}
+
+.title-small {
+  font-size: .5rem;
+}
+<span class="title title-large">Example of a Heading Title</span>
+<span class="title title-small">Example of a Footer Title</span>
+
+#morecontent {
+  background-color: yellow;
+}
+
+<table id="hireButtons">
+
+<table id="footerTable">
+
+img {
+    width: 200px;
+    height: auto;
 }

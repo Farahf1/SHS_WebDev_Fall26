@@ -1,167 +1,443 @@
+
 <!DOCTYPE html>
 <html lang="en">
-<!--Version 4.0
-        Name:
-        Date Completed:
-    -->
+
+<!-- Name: Cam -->
 
 <head>
+    <!-- CUSTOM WEBSITE STYLING -->
+<link rel="stylesheet" href="CSS/style.css">
+    <!-- BOOTSTRAP CSS -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.css">
+
+<!-- FONT AWESOME -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<!-- ANIMATE CSS -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+
+<!-- YOUR WEBSITE CSS -->
+<link rel="stylesheet" href="CSS/style.css">
+
+<!-- GALLERY CSS -->
+<link rel="stylesheet" href="CSS/gallery.css">
+  
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Cam's Web Development portfolio showcasing projects, skills, gallery, and web development work.">
+    <meta name="author" content="Cam">
 
     <title>Hire Me For Your Web Development Needs</title>
 
-    <!-- Meta -->
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <meta name="description" content="SHS WebDev Version 4.0 - Index">
+    <!-- Bootstrap 5.3.2 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
 
-    <!-- CSS -->
-    <!-- Bootstrap -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.css">
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
     <!-- Animate -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
-    <!-- Custom -->
+
+    <!-- Custom CSS -->
     <link rel="stylesheet" href="CSS/style.css">
+    <style>
 
-    <!-- JavaScript -->
-    <!-- These are needed to get the responsive menu to work -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/2.11.8/umd/popper.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+/* UNIVERSAL SELECTOR */
+* {
+    font-family: Arial, sans-serif;
+    box-sizing: border-box;
+}
 
-    <!-- Custom styles for this template -->
-    <style type="text/css">
-        footer {
-            font-size: 12px;
-            text-align: center;
-        }
-    </style>
+/* PAGE BACKGROUND */
+body {
+    background-color: #f4f6f9;
+    color: #333333;
+    margin: 0;
+}
+
+/* NAVBAR */
+.navbar {
+    padding: 12px 20px;
+}
+
+.navbar .nav-link:hover {
+    color: white;
+    background-color: #495057;
+    border-radius: 5px;
+}
+
+/* BUTTONS */
+.button {
+    color: white;
+    padding: 13px 22px;
+    border: none;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 6px;
+    margin: 5px;
+    transition: 0.3s;
+}
+
+.red { background-color: #e63946; }
+.blue { background-color: #277da1; }
+.purple { background-color: #7209b7; }
+.green { background-color: #2a9d8f; }
+.orange { background-color: #f77f00; }
+.pink { background-color: #ff4d8d; }
+.black { background-color: #222222; }
+.gold { background-color: #d4a017; }
+
+/* BUTTON EFFECTS */
+.button:hover {
+    opacity: 0.8;
+    transform: scale(1.05);
+}
+
+.button-largeRadius { border-radius: 30px; }
+.button-smallRadius { border-radius: 2px; }
+.button-shadow { box-shadow: 4px 4px 8px gray; }
+
+.button-outline {
+    background-color: white;
+    color: #2a9d8f;
+    border: 3px solid #2a9d8f;
+}
+
+/* FOOTER */
+#footerTable {
+    background-color: #222b45;
+    color: white;
+    padding: 25px;
+    text-align: center;
+}
+
+</style>
+
 </head>
 
 <body>
-    <!---------------------------------- Begin the nav-bar ------------->
-    <nav class="navbar navbar-expand-md navbar-dark bg-dark">
+
+    <!-- NAVIGATION BAR -->
+
+    <nav class="navbar navbar-expand-md navbar-dark bg-dark" aria-label="Main navigation">
+
         <div class="container-fluid">
-            <a href="http://shakonet.isd720.com" class="navbar-brand">WebDev</a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#collapsibleNavbar">
+
+            <a href="http://shakonet.isd720.com" class="navbar-brand fw-bold">
+                WebDev
+            </a>
+
+            <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#collapsibleNavbar"
+                aria-controls="collapsibleNavbar"
+                aria-expanded="false"
+                aria-label="Toggle navigation">
+
                 <span class="navbar-toggler-icon"></span>
+
             </button>
 
             <div class="collapse navbar-collapse" id="collapsibleNavbar">
-                <ul class="navbar-nav me-auto">
-                    <!--↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓ Edit These Items in your NavBar ↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓-->
+
+                <ul class="navbar-nav me-auto mb-2 mb-md-0">
+
                     <li class="nav-item">
-                        <a href="#" class="nav-link active">Home</a>
+                        <a href="index.html" class="nav-link active"
+                            aria-current="page">Home</a>
                     </li>
+
                     <li class="nav-item">
                         <a href="display.html" class="nav-link">Display</a>
                     </li>
+
                     <li class="nav-item">
                         <a href="portfolio.html" class="nav-link">Portfolio</a>
                     </li>
+
                     <li class="nav-item">
                         <a href="gallery.html" class="nav-link">Gallery</a>
                     </li>
-                    <li class="nav-item">
-                        <a href="mailto:sample@gmail.com?Subject=Hello" class="nav-link disabled" tabindex="-1">Contact</a>
+
+                    <!-- ACCESSIBLE DROPDOWN MENU -->
+
+                    <li class="nav-item dropdown">
+
+                        <a class="nav-link dropdown-toggle" href="#"
+                            id="resourcesDropdown"
+                            role="button"
+                            data-bs-toggle="dropdown"
+                            aria-expanded="false">
+
+                            Resources
+
+                        </a>
+
+                        <ul class="dropdown-menu"
+                            aria-labelledby="resourcesDropdown">
+
+                            <li>
+                                <a class="dropdown-item" href="display.html">
+                                    Display
+                                </a>
+                            </li>
+
+                            <li>
+                                <a class="dropdown-item" href="portfolio.html">
+                                    Portfolio
+                                </a>
+                            </li>
+
+                            <li>
+                                <a class="dropdown-item" href="gallery.html">
+                                    Gallery
+                                </a>
+                            </li>
+
+                            <li><hr class="dropdown-divider"></li>
+
+                            <li>
+                                <a class="dropdown-item" href="mailto:sample@gmail.com">
+                                    Contact
+                                </a>
+                            </li>
+
+                        </ul>
+
                     </li>
-                    <!--↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑ Edit These Items in your NavBar ↑↑↑↑↑↑↑↑↑↑↑↑↑↑-->
+
+                    <li class="nav-item">
+                        <a href="mailto:sample@gmail.com" class="nav-link">
+                            Contact
+                        </a>
+                    </li>
+
                 </ul>
-                <form class="d-flex">
-                    <button class="btn btn-primary" type="button">Login</button>
-                </form>
+
+                <div class="navbar-nav ms-auto">
+
+                    <a href="#" class="nav-link">
+                        Login
+                    </a>
+
+                </div>
+
             </div>
+
         </div>
+
     </nav>
-    <!---------------------------------- End the nav-bar ------------------------------------->
 
-    <main class="container-fluid mt-3">
 
-        <h1 class="text-left my-3 title" tabindex="0">Check out my work!</h1>
-        <!-- Edit this line for the title of your page -->
+    <!-- MAIN CONTENT -->
 
-        <!--↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓ Put your content below this line ↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓-->
-        <h3 id="topHeading">I'm a Web Developer</h3>
-        <table id="hireButtons">
-            <tr>
-                <td>
-                    <button>Hire me</button>
-                </td>
-                <td>
-                    <button class="button">Hire me</button>
-                </td>
-                <td>
-                    <button class="button button1">Hire me</button>
-                </td>
-                <td>
-                    <button class="button button2">Hire me</button>
-                </td>
-            </tr>
-            <tr>
-                <td>
-                    <button class="button button2 red">Hire me</button>
-                </td>
-                <td>
-                    <!-- New button 1 here-->
-                </td>
-                <td>
-                    <!-- New button 2 here-->
-                </td>
-                <td>
-                    <!-- New button 3 here-->
-                </td>
-            </tr>
-        </table>
-        <div class="pt-3">
-            <!-- spacing div-->
+    <main class="container mt-4">
 
-            <span class="title">Example of a Heading Title</span>
+        <header class="page-header">
 
-            <div class="content">
+            <h1 class="title title-large">Check Out My Work!</h1>
 
-                <p>
-                    Page content..
-                </p>
+            <p>Welcome to my Web Development portfolio.</p>
 
-                <p>
-                    Some more page content..
-                </p>
+        </header>
 
-            </div>
 
-            <p id="morecontent">
-                Even more content
+        <!-- PART I: BUTTON CLASSES -->
+
+        <section class="content-section">
+
+            <h2>Part I: CSS Button Classes</h2>
+
+            <p>
+                These buttons demonstrate how different CSS classes
+                can style the same HTML element.
             </p>
 
-            <!--↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑ Make sure all your content is above this line ↑↑↑↑↑↑↑↑↑-->
+            <h3 id="topHeading">I'm a Web Developer</h3>
+
+            <table id="hireButtons">
+
+                <tr>
+                    <td>
+                        <button class="button red" type="button">Red Button</button>
+                    </td>
+
+                    <td>
+                        <button class="button blue" type="button">Blue Button</button>
+                    </td>
+
+                    <td>
+                        <button class="button purple" type="button">Purple Button</button>
+                    </td>
+
+                    <td>
+                        <button class="button green" type="button">Green Button</button>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>
+                        <button class="button orange" type="button">Orange Button</button>
+                    </td>
+
+                    <td>
+                        <button class="button pink" type="button">Pink Button</button>
+                    </td>
+
+                    <td>
+                        <button class="button black" type="button">Black Button</button>
+                    </td>
+
+                    <td>
+                        <button class="button gold" type="button">Gold Button</button>
+                    </td>
+                </tr>
+
+            </table>
+
+        </section>
+
+
+        <!-- PART II: BUTTON SUBCLASSES -->
+
+        <section class="content-section">
+
+            <h2>Part II: Button Subclasses</h2>
+
+            <p>
+                These buttons use multiple CSS classes to create
+                different shapes and effects.
+            </p>
+
+            <button class="button blue button-largeRadius" type="button">
+                Large Rounded Button
+            </button>
+
+            <button class="button red button-smallRadius" type="button">
+                Small Rounded Button
+            </button>
+
+            <button class="button purple button-shadow" type="button">
+                Shadow Button
+            </button>
+
+            <button class="button green button-outline" type="button">
+                Outline Button
+            </button>
+
+        </section>
+
+
+        <!-- TITLE CLASSES AND SUBCLASSES -->
+
+        <section class="content-section">
+
+            <h2>Title Classes and Subclasses</h2>
+
+            <span class="title title-large">
+                Example of a Heading Title
+            </span>
+
+            <br><br>
+
+            <span class="title title-small">
+                Example of a Footer Title
+            </span>
+
+        </section>
+
+
+        <!-- PART III: ID SELECTORS -->
+
+        <section class="content-section">
+
+            <h2>Part III: ID Selectors</h2>
+
+            <div id="morecontent">
+
+                <h3>More Content</h3>
+
+                <p>
+                    This section demonstrates how an ID selector
+                    can style a specific part of a webpage.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- PART IV: UNIVERSAL SELECTOR -->
+
+        <section class="content-section">
+
+            <h2>Part IV: Universal Selector</h2>
+
+            <p>
+                The universal selector applies styling to every
+                element on this webpage.
+            </p>
+
+            <p>
+                This website uses Arial font and border-box sizing
+                through the universal selector.
+            </p>
+
+        </section>
+
     </main>
 
-    <!---------------------------------- Begin the footer ------------->
+
+    <!-- FOOTER -->
+
     <footer>
-        <span class="title">Example of a Footer Title</span>
-        <div class="container py-4" id="footerTable">
-            <ul class="list-unstyled d-flex justify-content-center">
+
+        <div id="footerTable">
+
+            <span class="title title-small">
+                Example of a Footer Title
+            </span>
+
+            <ul class="list-unstyled d-flex justify-content-center mt-3">
+
                 <li class="mx-3">
-                    <i class="fa-brands fa-facebook fa-3x" aria-hidden="true"></i>
+                    <i class="fa-brands fa-facebook fa-2x"
+                        aria-label="Facebook"></i>
                 </li>
+
                 <li class="mx-3">
-                    <i class="fa-brands fa-x-twitter fa-3x" aria-hidden="true"></i>
+                    <i class="fa-brands fa-x-twitter fa-2x"
+                        aria-label="X"></i>
                 </li>
+
                 <li class="mx-3">
-                    <i class="fa-brands fa-instagram fa-3x" aria-hidden="true"></i>
+                    <i class="fa-brands fa-instagram fa-2x"
+                        aria-label="Instagram"></i>
                 </li>
+
                 <li class="mx-3">
-                    <i class="fa-brands fa-github fa-3x" aria-hidden="true"></i>
+                    <i class="fa-brands fa-github fa-2x"
+                        aria-label="GitHub"></i>
                 </li>
+
                 <li class="mx-3">
-                    <i class="fa-brands fa-tiktok fa-3x" aria-hidden="true"></i>
+                    <i class="fa-brands fa-tiktok fa-2x"
+                        aria-label="TikTok"></i>
                 </li>
+
             </ul>
+
         </div>
+
     </footer>
-    <!---------------------------------- End the footer ------------->
+
+
+    <!-- BOOTSTRAP 5.3.2 JAVASCRIPT -->
+
+   <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+
 </body>
 
 </html>

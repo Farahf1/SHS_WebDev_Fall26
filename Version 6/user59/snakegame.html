@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Snake Game</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="CSS/style.css" />
+  <style>
+    .game-stage {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    canvas {
+      border: 2px solid #ffffff;
+      background-color: #000000;
+    }
+  </style>
+</head>
+<body>
+  <div class="page-wrapper">
+    <nav class="sidebar-nav" aria-label="Primary Navigation">
+      <div class="nav-title">WebDev</div>
+      <ul class="nav-list">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="snakegame.html" class="nav-link active">Snake Game</a></li>
+        <li><a href="Tetris.html" class="nav-link">Tetris</a></li>
+        <li><a href="pong.html" class="nav-link">Pong</a></li>
+        <li><a href="Chess.html" class="nav-link">Chess</a></li>
+      </ul>
+    </nav>
+
+    <main class="main-content">
+      <section class="container py-3">
+        <header class="mb-3">
+          <h1 class="h4 mb-0">Snake Game</span></h1>
+          <p class="text-secondary mt-1 mb-0">Guide your snake to eat red apples and grow longer without running into your own tail.</p>
+        </header>
+
+        <div class="alert alert-dark border border-light text-white mb-4" role="alert">
+          Use the Arrow keys to steer your snake and press Spacebar to pause or resume.
+        </div>
+
+        <section class="game-stage">
+          <canvas width="400" height="400" id="game"></canvas>
+        </section>
+      </section>
+
+      <footer class="site-footer">
+        Webpage made by <a href="#">Ridwan</a>
+      </footer>
+    </main>
+  </div>
+
+<script>
+var canvas = document.getElementById('game');
+var context = canvas.getContext('2d');
+
+var grid = 16;
+var count = 0;
+var isPaused = false;
+
+var snake = {
+  x: 160,
+  y: 160,
+  dx: grid,
+  dy: 0,
+  cells: [],
+  maxCells: 4
+};
+var apple = {
+  x: 320,
+  y: 320
+};
+
+function getRandomInt(min, max) {
+  return Math.floor(Math.random() * (max - min)) + min;
+}
+
+function loop() {
+  requestAnimationFrame(loop);
+
+  if (isPaused) {
+    return;
+  }
+
+  if (++count < 4) {
+    return;
+  }
+
+  count = 0;
+  context.clearRect(0,0,canvas.width,canvas.height);
+
+  snake.x += snake.dx;
+  snake.y += snake.dy;
+
+  if (snake.x < 0) {
+    snake.x = canvas.width - grid;
+  }
+  else if (snake.x >= canvas.width) {
+    snake.x = 0;
+  }
+
+  if (snake.y < 0) {
+    snake.y = canvas.height - grid;
+  }
+  else if (snake.y >= canvas.height) {
+    snake.y = 0;
+  }
+
+  snake.cells.unshift({x: snake.x, y: snake.y});
+
+  if (snake.cells.length > snake.maxCells) {
+    snake.cells.pop();
+  }
+
+  context.fillStyle = 'red';
+  context.fillRect(apple.x, apple.y, grid-1, grid-1);
+
+  context.fillStyle = 'green';
+  snake.cells.forEach(function(cell, index) {
+    context.fillRect(cell.x, cell.y, grid-1, grid-1);
+
+    if (cell.x === apple.x && cell.y === apple.y) {
+      snake.maxCells++;
+      apple.x = getRandomInt(0, 25) * grid;
+      apple.y = getRandomInt(0, 25) * grid;
+    }
+
+    for (var i = index + 1; i < snake.cells.length; i++) {
+      if (cell.x === snake.cells[i].x && cell.y === snake.cells[i].y) {
+        snake.x = 160;
+        snake.y = 160;
+        snake.cells = [];
+        snake.maxCells = 4;
+        snake.dx = grid;
+        snake.dy = 0;
+
+        apple.x = getRandomInt(0, 25) * grid;
+        apple.y = getRandomInt(0, 25) * grid;
+      }
+    }
+  });
+}
+
+document.addEventListener('keydown', function(e) {
+  if (e.code === 'Space') {
+    e.preventDefault();
+    isPaused = !isPaused;
+
+    if (isPaused) {
+      context.fillStyle = 'rgba(0, 0, 0, 0.75)';
+      context.fillRect(0, canvas.height / 2 - 30, canvas.width, 60);
+
+      context.fillStyle = 'white';
+      context.font = '32px monospace';
+      context.textAlign = 'center';
+      context.textBaseline = 'middle';
+      context.fillText('PAUSED', canvas.width / 2, canvas.height / 2);
+    }
+    return;
+  }
+
+  if (isPaused) return;
+
+  if (e.which === 37 && snake.dx === 0) {
+    snake.dx = -grid;
+    snake.dy = 0;
+  }
+  else if (e.which === 38 && snake.dy === 0) {
+    snake.dy = -grid;
+    snake.dx = 0;
+  }
+  else if (e.which === 39 && snake.dx === 0) {
+    snake.dx = grid;
+    snake.dy = 0;
+  }
+  else if (e.which === 40 && snake.dy === 0) {
+    snake.dy = grid;
+    snake.dx = 0;
+  }
+});
+
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>

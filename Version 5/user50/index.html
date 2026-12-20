@@ -1,18 +1,24 @@
 <!DOCTYPE html>
 <html lang="en">
+<!--Good for SEO shows who can read this webpage-->
 <!--Version 5.0
     Name:
     Date Completed:
 -->
 
 <head>
-    <title>Bootstrap Examples</title>
+    <!--The title is descriptive for SEO-->
+    <title>Bootstrap Examples/ Janessa's Webdevelopment </title>
 
     <!-- Homepage meta data -->
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <meta name="description" content="SHS WebDev Version 5.0 - Index Bootstrap Examples">
+    <!--Makes the webpage mobile friendy, showing your page to more people -->
+    <meta name="description" content="Exploring Bootstrap examples, including accessibility and SEO in a Shakopee class room">
+    <!--Tells the search engine and person who is viewing it what the page is about-->
+    <meta name="keywords" content="Bootstrap, web development, web dev, Shakopee classroom, Bootstrap examples ">
+    <!--Connects what people type in searching to the content that is included on the webpage-->
 
     <!-- CSS -->
     <!-- Bootstrap -->
@@ -47,13 +53,79 @@
         .demo-content.bg-alt {
             background: #abb1b8;
         }
+        .hidden {
+            display: none;
+        }
+        a.skip-main {
+            left: -999px;
+            position: absolute;
+            top: auto;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+            z-index: -999;
+        }
+        a.skip-main:focus,a.skip-main:active {
+            color: #fff;
+            background-color: #000;
+            left: auto;
+            top: auto;
+            width: 30%;
+            height: auto;
+            overflow: auto;
+            margin: 10px 35%;
+            padding: 5px;
+            border-radius: 15px;
+            border: 4px solid red;
+            text-align: center;
+            font-size: 1.2em;
+            z-index: 999;
+        }
+        .table-striped > tbody > tr:nth-of-type(odd) > * {
+            --bs-table-color-type: var(--bs-table-striped-color);
+            --bs-table-bg-type: rgba(0, 123, 255, 0.25)
+        }
+        .navbar .nav-link {
+            color:lightskyblue;
+            transition: 0.3s;
+        }
+        .navbar .nav-link.active {
+            color: lightskyblue;
+        }
+        .navbar .nav-link:hover {
+            color:dodgerblue;
+        }
+        .navbar {
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        .navbar .nav-item {
+            margin-right: 15px;
+        }
+        .navbar .dropdown-menu {
+            --bs-dropdown-bg: teal;
+            background-color:teal;
+            border-radius: 10px;
+            font-family: 'Times New Roman', Times, serif;
+        }
+        .navbar .dropdown-item {
+            color:cornflowerblue;
+        }
+        .navbar .dropdown-item:hover,
+        .navbar .dropdown-item:focus {
+            color: rgb(151, 220, 214);
+            background-color: rgba(3, 31, 31, 0.891):
+        }
     </style>
 
     <body>
+        <a class="skip-main" tabindex="0" href="#main">Skip to main content</a>
         <!---------------------------------- Begin the nav-bar ----------------------------------->
-        <nav class="navbar navbar-expand-md navbar-dark bg-dark">
-            <div class="container-fluid">
-                <a href="http://shakonet.isd720.com" class="navbar-brand">WebDev</a>
+        <nav class="navbar navbar-expand-md navbar-dark bg-success">
+            <div class="container">
+                <a href="http://shakonet.isd720.com" class="navbar-brand">
+                    <i class="fa-solid fa-computer text-primary"></i>
+                    Janessa's Webpage
+                    </a>
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#collapsibleNavbar">
                     <span class="navbar-toggler-icon"></span>
                 </button>
@@ -83,7 +155,7 @@
                         <!--↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑ Edit These Items in your NavBar ↑↑↑↑↑↑↑↑↑↑↑↑↑↑-->
                     </ul>
                     <form class="d-flex">
-                        <button class="btn btn-primary" type="button">Login</button>
+                        <a href="confirmation.html" class="btn btn-success btn-lg" role="button" aria-pressed="true">Login</a>
                     </form>
                 </div>
             </div>
@@ -92,13 +164,17 @@
         <!---------Jumbotron---------------------------------------------->
         <header class="p-5 bg-primary-subtle text-black" name="Jumbotron">
             <h4> Bootstrap Examples</h4>
+            <!--Shows the most important infomation!!!-->
             <p class="lead"> Let's look at the man different examples of how we can use bootstrap and what bootstrap can do!
             </p>
         </header>
-
+        <div id="main" class="hidden" tabindex="-1"></div>
         <main>
+            <!--Main, header, nav, and footers acts like lables that tell the search engine what each part dose, 
+            unlike with divs that just apear as giant blocks of code.-->
             <!---------Three Column Layouts------------------------------------>
-            <div class="container mt-3">
+            <p tabindex="0"
+            <div class="container mt-3" name="table-striped">
                 <!--Row with two equal columns-->
                 <div class="row">
                     <div class="col-md-6">
@@ -108,6 +184,7 @@
                         <div class="demo-content bg-alt">.col-md-6</div>
                     </div>
                 </div>
+            </p>
                 <!--Row with two columns divided in 1:2 ratio-->
                 <div class="row">
                     <div class="col-md-4">
@@ -153,38 +230,120 @@
 
             <!---------Table-Striped------------------------------------------->
             <div class="container mt-3" name="table-striped">
+                <h2>Striped Table</h2>
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th>Creater</th>
+                            <th>Social Media</th>
+                            <th>Company</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Ben Sibermann</td>
+                            <td>Pinterest</td>
+                            <td>Pinterst, Inc.</td>
+                        </tr>
+                        <tr>
+                            <td>Kevin Systrom</td>
+                            <td>Instagrams</td>
+                            <td>Meta Plaforms</td>
+                        </tr>
+                        <tr>
+                            <td>Mark Zuckerberg</td>
+                            <td>Facebook</td>
+                            <td>Meta Platforms</td>
+                        </tr>
+                    </tbody>
+                </table>
             </div>
 
             <!---------List-Group---------------------------------------------->
             <div class="container mt-3" name="list-group">
+                <div class="list-group">
+                    <a href="https://www.pinterest.com/" target="_blank" class="list-group-item list-group-item-action active">
+                        <i class="fa-brands fa-pinterest"></i> Pinterest
+                    </a>
+                    <a href="https://www.google.com/" target="_blank" class="list-group-item list-group-item-action">
+                        <i class="fa-brands fa-google"></i> Goggle <span class="badge bg-secondary badge-pill badge-primary pull-right active">145</span>
+                    </a>
+                    <a href="https://www.spotify.com/" target="_blank" class="list-group-item list-group-item-action">
+                        <i class="fa-brands fa-spotify"></i> Spotify <span class="badge bg-secondary badge-pill badge-primary pull-right active">50</span>
+                    </a>
+                    <a href="https://www.youtube.com/" target="_blank" class="list-group-item list-group-item-action">
+                        <i class="fa-brands fa-youtube"></i> Youtube <span class="badge bg-secondary badge-pill badge-primary pull-right">8</span>
+                    </a>
+                </div>
             </div>
+            <div class="list-group">
+                <a href="#" class="list-group-item list-group-item-action active">
+                    <i class="fa fa-home"></i> Home
+                </a>
+                <a href="#" class="list-group-item list-group-item-action">
+                    <i class="fa fa-camera"></i> Pictures <span class="badge bg-secondary badge-pill badge-primary pull-right active">145</span>
+                </a>
+                <a href="https://www.spotify.com/" target="_blank" class="list-group-item list-group-item-action">
+                    <i class="fa fa-music"></i> Music <span class="badge bg-secondary badge-pill badge-primary pull-right active">50</span>
+                </a>
+                <a href="#" class="list-group-item list-group-item-action">
+                    <i class="fa fa-film"></i> Videos <span class="badge bg-secondary badge-pill badge-primary pull-right">8</span>
+                </a>
+            </div>
+            
 
             <!---------Form Button--------------------------------------------->
             <div class="container mt-3 vstack" name="form-button">
+                <a href="form.html" class="btn btn-success btn-lg" role="button" aria-pressed="true">Form Page</a>
             </div>
         </main>
 
         <!---------------------------------- Begin the footer ------------------------------------->
-        <footer>
-            <span class="title">Example of a Footer Title</span>
-            <div class="container py-4" id="footerTable">
-                <ul class="list-unstyled d-flex justify-content-center">
-                    <li class="mx-3">
-                        <i class="fa-brands fa-facebook fa-3x" aria-hidden="true"></i>
-                    </li>
-                    <li class="mx-3">
-                        <i class="fa-brands fa-x-twitter fa-3x" aria-hidden="true"></i>
-                    </li>
-                    <li class="mx-3">
-                        <i class="fa-brands fa-instagram fa-3x" aria-hidden="true"></i>
-                    </li>
-                    <li class="mx-3">
-                        <i class="fa-brands fa-github fa-3x" aria-hidden="true"></i>
-                    </li>
-                    <li class="mx-3">
-                        <i class="fa-brands fa-tiktok fa-3x" aria-hidden="true"></i>
-                    </li>
-                </ul>
+        <footer style="background-color: darkseagreen;">
+            <div class="container-fluid p-0" id="footerTable">
+                <div class="row align-items-center">
+                    <div class="col-md-6 text-start">
+                        <img src="images.jpeg" alt="Pretty Photo" class="img-fluid">
+                    </div>
+                    <div class="col-md-6 text-center">
+                        <!--Having one h1 shows the search engine the topic of the page-->
+                        <span class="title d-block mb-3" ><h1>Janessa's Footer</h1></span>
+                        <div class="row">
+                        <!--Grid column-->
+                        <div class="col-md-6 text-start">
+                            <h5 class="text-uppercase">Webdevelopment</h5>
+
+                            <p>
+                                Web development is the process of building, launching, 
+                                and maintaining websites and web applications that run 
+                                in a web browser. It covers everything from writing code 
+                                for what you see on screen to managing the servers and databases 
+                                behind the scenes.
+                            </p>
+                        </div>
+                        <ul class="list-unstyled d-flex justify-content-center">
+                            <li class="mx-3">
+                                <i class="fa-brands fa-facebook fa-3x" aria-hidden="true"></i>
+                            </li>
+                            <li class="mx-3">
+                                <i class="fa-brands fa-x-twitter fa-3x" aria-hidden="true"></i>
+                            </li>
+                            <li class="mx-3">
+                                <i class="fa-brands fa-instagram fa-3x" aria-hidden="true"></i>
+                            </li>
+                            <li class="mx-3">
+                                <i class="fa-brands fa-github fa-3x" aria-hidden="true"></i>
+                            </li>
+                            <li class="mx-3">
+                                <i class="fa-brands fa-tiktok fa-3x" aria-hidden="true"></i>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center p-3" style="background-color: cornflowerblue;">
+                @ 2026 Copyright:
+                <a class="text-body" href="https://www.copyright.gov/">Copyright.gov</a>
             </div>
         </footer>
         <!---------------------------------- End the footer --------------------------------------->

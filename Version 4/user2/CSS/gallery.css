@@ -1,76 +1,118 @@
-@import url(https://fonts.googleapis.com/css2?family=Orbitron:wght@500&display=swap);
+
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500&display=swap');
+
 * {
-  box-sizing: border-box;
+    box-sizing: border-box;
 }
 
 #gallery {
-  font-family: "Orbitron", sans-serif;
-  line-height: 1.5em;
-  text-align: center;
+    font-family: "Orbitron", sans-serif;
+    line-height: 1.5em;
+    text-align: center;
+    padding: 15px;
 }
 
-.container {
-  display: inline-block;
-  margin: 3%;
-  perspective: 1000px;
+.gallery-intro {
+    font-size: 1em;
+    margin-bottom: 20px;
+    color: #444;
+}
+
+#gallery .container {
+    display: inline-block;
+    margin: 2%;
+    perspective: 1200px;
+    width: 250px;
+    height: 320px;
+    padding: 0;
 }
 
 .flipper {
-  position: relative;
-  transition: 0.6s;
-  transform-style: preserve-3d;
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.8s ease-in-out;
+    transform-style: preserve-3d;
 }
 
 .front, .back {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 250px;
-  height: 320px;
-  box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
-  backface-visibility: hidden;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 250px;
+    height: 320px;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.25);
+    backface-visibility: hidden;
 }
 
 .front {
-  z-index: 2;
+    z-index: 2;
+    background-color: #222;
 }
 
 .back {
-  transform: rotateY(180deg);
+    transform: rotateY(180deg);
+    background-color: #e9ecef;
+    color: #222;
+    border: 2px solid #343a40;
 }
 
-img {
-  width: 100%;
+#gallery img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
 }
 
-.container, .front, .back {
-  width: 250px;
-  height: 320px;
+#gallery .container:hover .flipper,
+#gallery .container:focus-within .flipper {
+    transform: rotateY(180deg);
 }
 
-.container:hover .flipper {
-  transform: rotateY(180deg);
+#gallery a {
+    color: #212529;
+    text-decoration: none;
 }
 
-a {
-  color: black;
+#gallery a:hover {
+    color: #0d6efd;
+    text-decoration: underline;
 }
 
-.caption, .back h1 {
-  font-family: "Orbitron", sans-serif;
-  font-size: 1.7em;
-  padding: 10px 10px 0 10px;
-  margin: 0;
-  text-align: center;
+.caption, .back h2 {
+    font-family: "Orbitron", sans-serif;
+    font-size: 1.4em;
+    padding: 12px;
+    margin: 0;
+    text-align: center;
 }
 
 p.caption {
-  position: absolute;
-  bottom: 1vh;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    color: white;
+    background-color: rgba(0, 0, 0, 0.75);
+    padding: 12px 5px;
+}
+
+.back h2 {
+    margin-top: 35px;
+    font-size: 1.3em;
 }
 
 .description {
-  font-size: 0.9em;
-  padding: 0 20px 20px 20px;
-  text-align: left;
+    font-family: Arial, sans-serif;
+    font-size: 0.9em;
+    line-height: 1.6;
+    padding: 15px 18px;
+    text-align: left;
+}
+
+@media (max-width: 600px) {
+    #gallery .container {
+        margin: 15px 5px;
+    }
 }
